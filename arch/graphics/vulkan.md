@@ -12,7 +12,7 @@ Learn more on [Vulkan\'s website](https://www.vulkan.org/learn).
 
 ```{=mediawiki}
 {{Note|1=
-On hybrid graphics ([[NVIDIA Optimus]]/AMD Dynamic Switchable Graphics):
+Regarding [[hybrid graphics]] setups:
 
 * Vulkan is not currently officially supported by [[Bumblebee]] [https://github.com/Bumblebee-Project/Bumblebee/issues/769] but does work with {{Pkg|primus_vk}}.
 * The Radeon Vulkan driver now supports [[PRIME]] [https://www.phoronix.com/scan.php?page=news_item&px=RADV-PRIME-Lands].

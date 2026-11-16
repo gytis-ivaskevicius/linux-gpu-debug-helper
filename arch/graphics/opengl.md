@@ -272,6 +272,9 @@ To use Zink on the proprietary NVIDIA driver, use this command or similar:
 
 ### Lenovo GPU Graphics Mesa Error {#lenovo_gpu_graphics_mesa_error}
 
+```{=mediawiki}
+{{Move|Hybrid graphics|This section doesn't seem to be addressing a general OpenGL issue, but rather either a laptop-specific problem (in which case it should be moved to its page), or an issue pertaining a badly configured [[hybrid graphics]] setup.}}
+```
 Mesa was using CPU (llvmpipe) for rendering, which crashed some GUI software. Fixed this by going to BIOS settings and
 choosing Dynamic Graphics over Discrete Graphics (If using another computer, choose the option that lets you switch
 between GPUs than disabling the integrated GPU). This will happen if main GPU driver is not installed but you expect the

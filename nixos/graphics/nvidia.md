@@ -359,34 +359,60 @@ services:
 
 ### Running Specific NVIDIA Driver Versions {#running_specific_nvidia_driver_versions}
 
-To run a specific version of the NVIDIA driver in NixOS, you can customize your configuration by specifying the desired
-version along with the corresponding SHA256 hashes. Below is an example configuration for using NVIDIA driver version
-`555.58.02`:
+```{=mediawiki}
+{{Note|1=On a stable NixOS release, the default kernel may be too old for a newer driver, and the driver will then fail to build. In that case, switch to a newer kernel, for example <code>boot.kernelPackages = pkgs.linuxPackages_latest;</code> or a kernel from nixos-unstable. See '''[[FAQ/en#There's an updated version for $software on the unstable branch, but I use stable, how can I use it?|using packages from unstable]]''' and '''[[Linux kernel]]'''.}}
+```
+To pin a specific NVIDIA driver version, for example because the packaged driver fails to build against the newest
+kernel , build it yourself with `mkDriver`:
 
 ```{=mediawiki}
-{{file|/etc/nixos/nvidia.nix|nix|<nowiki>
-{ config, ... }:
+{{file|3=<nowiki>
+{ config, lib, ... }:
 {
   hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
-    version = "555.58.02";
-    sha256_64bit = "sha256-xctt4TPRlOJ6r5S54h5W6PT6/3Zy2R4ASNFPu8TSHKM=";
-    sha256_aarch64 = "sha256-xctt4TPRlOJ6r5S54h5W6PT6/3Zy2R4ASNFPu8TSHKM=";
-    openSha256 = "sha256-ZpuVZybW6CFN/gz9rx+UJvQ715FZnAOYfHn5jt5Z2C8=";
-    settingsSha256 = "sha256-ZpuVZybW6CFN/gz9rx+UJvQ715FZnAOYfHn5jt5Z2C8=";
-    persistencedSha256 = lib.fakeSha256;
+    version = "595.112.07";
+    sha256_64bit = "sha256-Gjjs1Tii2mIypzMBhAY69Z6fyUbJCMylVb0HkJhIufA=";
+    sha256_aarch64 = "sha256-7qQuOKX9xS/wpKa+bEOqsS2euJjJu182vl+6UU6bxR0=";
+    openSha256 = "sha256-nQnXGCcvo4i7eGaVft3Xc9dRUPPH0v9Zi87cfI4i/Ys=";
+    settingsSha256 = "sha256-2bWSou/9J3EojhSRXBol/+yGGu2XZ6EuCptb5qXHM14=";
+    persistencedSha256 = "sha256-cGMEUXN7WPu822zZDLTSu6Owj8VXG4PNmhe9oKqMMKI=";
   };
-};
-</nowiki>}}
+}
+</nowiki>|name=/etc/nixos/nvidia.nix|lang=nix}}
 ```
-In this configuration:
+To get the hashes for another version, run this script with the version as its argument (e.g.
+`./nvidia-hashes.sh 595.112.07`) and paste the output into your configuration:
 
-- Replace `version` with the desired driver version.
-- Update the SHA256 hashes to match the new version you want to use.
-- After updating the configuration, run `sudo nixos-rebuild switch` to apply the changes and load the specified NVIDIA
-  driver version.
+``` bash
+#!/usr/bin/env bash
+set -euo pipefail
+v=${1:?usage: $0 <driver-version>}
 
-This allows you to pin the specific driver version being used in your NixOS installation. You might want to do this if
-you are running the newest kernel, as the packaged drivers may fail to build otherwise[^2].
+prefetch() {
+  nix --extra-experimental-features nix-command store prefetch-file --json "$@" \
+    | sed -n 's/.*"hash":"\([^"]*\)".*/"\1"/p' | grep . || echo "lib.fakeHash"
+}
+
+nv=https://download.nvidia.com/XFree86
+gh=https://github.com/NVIDIA
+
+cat <<EOF
+hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+  version = "$v";
+  sha256_64bit = $(prefetch "$nv/Linux-x86_64/$v/NVIDIA-Linux-x86_64-$v.run");
+  sha256_aarch64 = $(prefetch "$nv/Linux-aarch64/$v/NVIDIA-Linux-aarch64-$v.run");
+  openSha256 = $(prefetch --unpack "$gh/open-gpu-kernel-modules/archive/$v.tar.gz");
+  settingsSha256 = $(prefetch --unpack "$gh/nvidia-settings/archive/$v.tar.gz");
+  persistencedSha256 = $(prefetch --unpack "$gh/nvidia-persistenced/archive/$v.tar.gz");
+};
+EOF
+```
+
+Any file that doesn\'t exist for that version, such as a missing aarch64 build, gets `lib.fakeHash` instead of a hash.
+
+The script only works for regular releases. Vulkan beta and data center drivers come from different URLs and need a
+different set of hashes; for those, copy the approach used in
+[nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/nvidia-x11/default.nix).
 
 ## Troubleshooting
 
@@ -441,7 +467,7 @@ investigate the `hardware.nvidia.powerManagement.finegrained` option:
 [2](https://download.nvidia.com/XFree86/Linux-x86_64/460.73.01/README/dynamicpowermanagement.html)
 
 [A potential fix](https://discourse.nixos.org/t/suspend-resume-cycling-on-system-resume/32322/12) that Interrupts the
-gnome-shell in time so it's not trying to access the graphics hardware. [^3] The entire purpose is to manually \"pause\"
+gnome-shell in time so it's not trying to access the graphics hardware. [^2] The entire purpose is to manually \"pause\"
 the GNOME Shell process just before the system sleeps and \"un-pause\" it just after the system wakes up.
 
 <hr>
@@ -558,6 +584,4 @@ Note that disabling both NVIDIA kernel modules and Nouveau effectively disables 
 
 [^1]: <https://www.phoronix.com/forums/forum/linux-graphics-x-org-drivers/open-source-nvidia-linux-nouveau/998310-nouveau-persevered-in-2017-for-open-source-nvidia-but-2018-could-be-much-better#post998316>
 
-[^2]: <https://github.com/NixOS/nixpkgs/issues/429624#issuecomment-3189861599>
-
-[^3]: <https://discourse.nixos.org/t/suspend-resume-cycling-on-system-resume/32322/12>
+[^2]: <https://discourse.nixos.org/t/suspend-resume-cycling-on-system-resume/32322/12>

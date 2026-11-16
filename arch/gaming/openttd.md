@@ -1,5 +1,5 @@
-[ja:OpenTTD](ja:OpenTTD "ja:OpenTTD"){.wikilink} [zh-hans:OpenTTD](zh-hans:OpenTTD "zh-hans:OpenTTD"){.wikilink} OpenTTD
-is a free re-implementation of the popular DOS game [Transport Tycoon
+[ja:OpenTTD](ja:OpenTTD "ja:OpenTTD"){.wikilink} [zh-hans:OpenTTD](zh-hans:OpenTTD "zh-hans:OpenTTD"){.wikilink}
+[OpenTTD](https://www.openttd.org/) is a free re-implementation of the popular DOS game [Transport Tycoon
 Deluxe](Wikipedia:Transport_Tycoon_Deluxe "Transport Tycoon Deluxe"){.wikilink}. You are a transport company owner, and
 you must manage it over the years in order to make profit.
 
@@ -8,7 +8,7 @@ you must manage it over the years in order to make profit.
 [Install](Install "Install"){.wikilink} the `{{Pkg|openttd}}`{=mediawiki} package.
 
 If you do not own the original game, `{{Pkg|openttd-opengfx}}`{=mediawiki} and `{{Pkg|openttd-opensfx}}`{=mediawiki}
-contains the free graphics & sounds.
+contains the free graphics and sounds.
 
 Additionally, you may install the free OpenMSX music pack either from
 [openttd.org](https://wiki.openttd.org/en/Basesets/OpenMSX), from `{{AUR|openttd-openmsx}}`{=mediawiki} or in-game from
@@ -29,17 +29,24 @@ installation archive available at [Abandonia](http://www.abandonia.com/en/games/
 To use the original graphics & sound effects, copy the following files to `{{ic|/usr/share/openttd/data/}}`{=mediawiki}
 or `{{ic|~/.openttd/baseset}}`{=mediawiki} :
 
-- Windows : trg1r.grf, trgcr.grf, trghr.grf, trgir.grf, trgtr.grf
-- DOS : TRG1.GRF, TRGC.GRF, TRGH.GRF, TRGI.GRF, TRGT.GRF
-- sample.cat from either version
+- Windows : `{{ic|trg1r.grf}}`{=mediawiki}, `{{ic|trgcr.grf}}`{=mediawiki}, `{{ic|trghr.grf}}`{=mediawiki},
+  `{{ic|trgir.grf}}`{=mediawiki}, `{{ic|trgtr.grf}}`{=mediawiki}
 
-For the original soundtrack, copy the files from the gm folder of the original TTD game directory to
-`{{ic|~/.openttd/gm}}`{=mediawiki}.
+- DOS : `{{ic|TRG1.GRF}}`{=mediawiki}, `{{ic|TRGC.GRF}}`{=mediawiki}, `{{ic|TRGH.GRF}}`{=mediawiki},
+  `{{ic|TRGI.GRF}}`{=mediawiki}, `{{ic|TRGT.GRF}}`{=mediawiki}
+
+- ```{=mediawiki}
+  {{ic|sample.cat}}
+  ```
+  from either version
+
+For the original soundtrack, copy the files from the `{{ic|gm}}`{=mediawiki} folder of the original TTD game directory
+to `{{ic|~/.openttd/gm}}`{=mediawiki}.
 
 ## Tutorial
 
-The game can be quite confusing at first. A good tutorial is available on the wiki
-[here](https://wiki.openttd.org/en/Manual/Tutorial/).
+The game can be quite confusing at first. A good tutorial is available on the [OpenTTD
+wiki](https://wiki.openttd.org/en/Manual/Tutorial/).
 
 For an in-game tutorial, a game script has been implemented. Just download \'Beginner Tutorial\' with the in-game
 download manager and load the \'Beginner Tutorial\' scenario.
@@ -69,30 +76,25 @@ You can start the server by passing the `{{ic|-D }}`{=mediawiki} argument, e.g.:
 
 This starts the server and accepts [additional commands](https://wiki.openttd.org/en/Manual/Console%20Commands).
 Configuration is generated and stored in `{{ic|~/.config/openttd/openttd.cfg}}`{=mediawiki} and is read every time the
-server starts. It can be overriden with commands issued directly to the server while running. Some settings cannot be
+server starts. It can be overridden with commands issued directly to the server while running. Some settings cannot be
 changed during a game.
 
 ## Tips and tricks {#tips_and_tricks}
 
 ### Heightmaps
 
-OpenTTD allows using a grayscale image as a [heightmap](https://wiki.openttd.org/en/Manual/Heightmap) for landscape
+OpenTTD allows using a greyscale image as a [heightmap](https://wiki.openttd.org/en/Manual/Heightmap) for landscape
 generation. There is an excellent heightmap generator available at [terrain.party](https://terrain.party/), based on
 real Earth terrain. Alternatively, you can use the `{{AUR|bother}}`{=mediawiki} application, which can download larger
 areas and contains a number of options for fine-tuning the resulting heightmap (see the
 [README](https://github.com/bunburya/bother/blob/master/README.md) for some notes on usage). You may further use
 `{{Pkg|gimp}}`{=mediawiki} for fine-tuning the heightmap, especially useful are the Levels and Gaussian Blur tools.
 
-### Cheats
+### Sandbox
 
-```{=mediawiki}
-{{Out of date|Cheat menu is now the sandbox option.}}
-```
-A cheat menu can be shown in a local game by pressing `{{ic|Ctrl+Alt+c}}`{=mediawiki}.
+Sandbox options can be shown in a local game by pressing `{{ic|Ctrl+Alt+c}}`{=mediawiki}.
 
-Detailed information about cheats are available for [sandbox (single
-player)](https://wiki.openttd.org/en/Manual/Sandbox%20options) and
-[multiplayer](https://wiki.openttd.org/en/Manual/Sandbox%20options) modes.
+See [upstream Wiki](https://wiki.openttd.org/en/Manual/Sandbox%20options) for detail information.
 
 ### Multiplayer {#multiplayer_1}
 
@@ -115,16 +117,16 @@ The game will automatically try to use [FluidSynth](FluidSynth "FluidSynth"){.wi
 Make sure a soundfont is also installed. Usually, installing `{{Pkg|soundfont-fluid}}`{=mediawiki} should enable music
 playback.
 
-If for some reason you need/want to use another synthesizer, OpenTTD provides the \"extmidi\" music driver, which allows
-you to configure a command to be ran to play music.
+If for some reason you need/want to use another synthesizer, OpenTTD provides the `{{ic|extmidi}}`{=mediawiki} music
+driver, which allows you to configure a command to be ran to play music.
 
 ```{=mediawiki}
 {{Warning|
-* When using the extmidi driver, the in-game volume control sliders are disabled and cannot be used to change the volume.
+* When using the {{ic|extmidi}} driver, the in-game volume control sliders are disabled and cannot be used to change the volume.
 * If the command you want to run is not included in {{ic|$PATH}}, you must specify the absolute path.
 }}
 ```
-Edit your openttd.cfg to configure extmidi :
+Edit your `{{ic|openttd.cfg}}`{=mediawiki} to configure `{{ic|extmidi}}`{=mediawiki}:
 
 ```{=mediawiki}
 {{hc|~/.openttd/openttd.cfg|2=
@@ -133,9 +135,10 @@ musicdriver = "extmidi:cmd=<command>"
 }}
 ```
 ```{=mediawiki}
-{{Note|You can also configure extmidi when starting up the game : {{ic|1=openttd -m extmidi:cmd=<command>}}}}
+{{Note|You can also configure {{ic|extmidi}} when starting up the game : {{ic|1=openttd -m extmidi:cmd=<command>}}}}
 ```
-However, extmidi does not allow additionnal arguments in the command. The solution is to use a wrapper script:
+However, `{{ic|extmidi}}`{=mediawiki} does not allow additionnal arguments in the command. The solution is to use a
+wrapper script:
 
 ```{=mediawiki}
 {{hc|~/.openttd/playmidi|
@@ -150,7 +153,7 @@ fluidsynth -a pulseaudio -i /usr/share/soundfonts/FluidR3_GM2-2.sf2 $*
 ```
 Mark it as [executable](executable "executable"){.wikilink}.
 
-Then you can specify the full path to the script as the command to be used with extmidi :
+Then, you can specify the full path to the script as the command to be used with `{{ic|extmidi}}`{=mediawiki}:
 
 ```{=mediawiki}
 {{hc|~/.openttd/openttd.cfg|2=

@@ -53,6 +53,10 @@ See [Window manager#Types](Window_manager#Types "Window manager#Types"){.wikilin
   ```
 
 - ```{=mediawiki}
+  {{App|Gala|Compositing manager based on libmutter, part of [[Pantheon]].|https://github.com/elementary/gala|{{Pkg|gala}}}}
+  ```
+
+- ```{=mediawiki}
   {{App|hikari|wlroots-based compositor inspired by [[cwm]] which is actively developed on FreeBSD but also supports Linux.|https://codeberg.org/thomasadam/hikari|{{AUR|hikari}}}}
   ```
 
@@ -66,6 +70,10 @@ See [Window manager#Types](Window_manager#Types "Window manager#Types"){.wikilin
 
 - ```{=mediawiki}
   {{App|[[w:Mutter (software)|Mutter]]|See [[GNOME#Starting]].|https://gitlab.gnome.org/GNOME/mutter|{{Pkg|mutter}}}}
+  ```
+
+- ```{=mediawiki}
+  {{App|Pila|Stacking compositor written in Rust on Smithay, with server-side title bars, workspaces and window rules; standard protocols first.|https://github.com/igalmarino/pila|{{AUR|pila-git}}}}
   ```
 
 - ```{=mediawiki}

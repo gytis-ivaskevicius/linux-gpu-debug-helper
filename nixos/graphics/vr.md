@@ -297,6 +297,12 @@ To set SteamVR as the default OpenXR runtime, you have to add the following snip
   '';
 }}
 ```
+### *Letting SteamVR raise process priority with rtkit* {#letting_steamvr_raise_process_priority_with_rtkit}
+
+SteamVR compositor and wireless link expose real-time thread priority with rtkit. You can enable it in your system
+config:`{{file|/etc/nixos/configuration.nix|nix|3=security.rtkit.enable = true;
+|name=/etc/nixos/configuration.nix|lang=nix}}`{=mediawiki}
+
 ## WayVR
 
 [WayVR](https://github.com/wayvr-org/wayvr) is a lightweight OpenXR/OpenVR overlay for Wayland and X11 desktops. It

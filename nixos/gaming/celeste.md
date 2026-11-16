@@ -12,8 +12,7 @@ to play the game, possibly with mods, on NixOS. You may seek further support abo
 
 Celeste is not free (as in free beer) for downloading. If you own a copy only on Steam, install
 [Steam](Steam "Steam"){.wikilink}, and then install and launch Celeste in Steam. If you own a copy on itch.io, you can
-either extract it and run it using `{{nixos:package|steam-run}}`{=mediawiki}, or use the
-`{{nixos:package|celestegame}}`{=mediawiki} package.
+either extract it and run it using `{{nixos:package|steam-run}}`{=mediawiki}
 
 For using the `celestegame` package follow one of the 3 methodes:
 

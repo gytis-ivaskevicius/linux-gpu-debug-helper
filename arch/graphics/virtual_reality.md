@@ -62,7 +62,7 @@ The following is a non-exhaustive list of currently supported VR/XR devices, and
 | Oculus Rift CV1   | ```{=mediawiki}                                                                                                                                | ```{=mediawiki}                                                                                                                                 |
 |                   | {{Yes}}                                                                                                                                        | {{Yes}}                                                                                                                                         |
 |                   | ```                                                                                                                                            | ```                                                                                                                                             |
-|                   | (OpenHMD recommended)                                                                                                                          | (OpenHMD recommended)                                                                                                                           |
+|                   | (RiftLinux recommended)                                                                                                                        | (RiftLinux recommended)                                                                                                                         |
 +-------------------+------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
 | Oculus Rift S     | ```{=mediawiki}                                                                                                                                | ```{=mediawiki}                                                                                                                                 |
 |                   | {{Yes}}                                                                                                                                        | {{Yes}}                                                                                                                                         |
@@ -256,8 +256,8 @@ From Steam, install SteamVR from the tools menu.
 
 #### ALVR
 
-ALVR is a SteamVR driver which allows streaming to standalone headsets like the Meta/Oculus Quest. It is available in
-the `{{AUR|alvr}}`{=mediawiki} package.
+ALVR is a SteamVR driver which allows streaming to standalone headsets like the Meta/Oculus Quest. It is available [on
+GitHub](https://github.com/alvr-org/ALVR).
 
 #### Steam Link {#steam_link}
 
@@ -278,12 +278,27 @@ for newer devices, and should not be considered. Most of the HMD driver efforts 
 [fork](https://github.com/thaytan/OpenHMD) focusing on Oculus Rift CV1 tracking, and it\'s still recommended for that
 specific headset; use Monado otherwise.
 
+For the Oculus Rift CV1, [RiftLinux](#RiftLinux "RiftLinux"){.wikilink} is recommended instead of OpenHMD. It provides a
+dedicated driver with full 6DoF headset and Oculus Touch controller tracking, multi-sensor Constellation tracking,
+SteamVR support and a native OpenXR runtime.
+
 #### SteamVR support {#steamvr_support}
 
 It is possible to use OpenHMD with SteamVR. To do that, you need to install `{{AUR|steamvr-openhmd-git}}`{=mediawiki}
 and create a symlink that points to the OpenHMD SteamVR driver inside your SteamVR drivers directory, for example:
 
 `$ ln -s /usr/lib/steamvr/openhmd ~/.steam/steam/steamapps/common/SteamVR/drivers/openhmd`
+
+### RiftLinux
+
+[RiftLinux](https://github.com/AIIX/RiftLinux) is a complete, working open-source Linux driver and runtime specifically
+designed for the Oculus Rift CV1. Based on a modified version of [Monado](https://monado.dev/), it provides fully
+functional 6DoF headset and Oculus Touch controller tracking, Constellation sensor support, room-scale tracking, SteamVR
+and native OpenXR support.
+
+RiftLinux is the recommended solution for using the Oculus Rift CV1 on Linux. It provides prebuilt Arch Linux packages
+and installation instructions in its [GitHub repository](https://github.com/AIIX/RiftLinux) and [user
+documentation](https://aiix.github.io/RiftLinux/).
 
 ## Other software {#other_software}
 

@@ -187,45 +187,20 @@ programs.firefox = {
     privateDefault  = "ddg";
 
     engines = {
-      "Nix Packages" = {
-        urls = [
-          {
-            template = "https://search.nixos.org/packages";
-            params = [
-              { name = "channel"; value = "unstable"; }
-              { name = "query";   value = "{searchTerms}"; }
-            ];
-          }
-        ];
-        icon           = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-        definedAliases = [ "@np" ];
-      };
-
       "Nix Options" = {
-        urls = [
-          {
-            template = "https://search.nixos.org/options";
-            params = [
-              { name = "channel"; value = "unstable"; }
-              { name = "query";   value = "{searchTerms}"; }
-            ];
-          }
-        ];
-        icon           = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
         definedAliases = [ "@no" ];
+        icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+        urls = [ { template = "https://search.nixos.org/options?channel=unstable&query={searchTerms}"; } ];
       };
-
+      "Nix Packages" = {
+        definedAliases = [ "@np" ];
+        icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+        urls = [ { template = "https://search.nixos.org/packages?channel=unstable&query={searchTerms}"; } ];
+      };
       "NixOS Wiki" = {
-        urls = [
-          {
-            template = "https://wiki.nixos.org/w/index.php";
-            params = [
-              { name = "search"; value = "{searchTerms}"; }
-            ];
-          }
-        ];
-        icon           = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
         definedAliases = [ "@nw" ];
+        icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+        urls = [ { template = "https://wiki.nixos.org/w/index.php?search={searchTerms}"; } ];
       };
     };
   };

@@ -411,7 +411,7 @@ Replace `{{ic|''n''}}`{=mediawiki} with the fan speed percentage you want to set
 You can also configure a second GPU by incrementing the GPU and fan number.
 
 `nvidia-settings -a "[gpu:0]/GPUFanControlState=1" -a "[fan:0]/GPUTargetFanSpeed=`*`n`*`" \`\
-`                -a "[gpu:1]/GPUFanControlState=1" -a  [fan:1]/GPUTargetFanSpeed=`*`n`*`" &`
+`                -a "[gpu:1]/GPUFanControlState=1" -a "[fan:1]/GPUTargetFanSpeed=`*`n`*`" &`
 
 If you use a login manager such as [GDM](GDM "GDM"){.wikilink} or [SDDM](SDDM "SDDM"){.wikilink}, you can create a
 desktop entry file to process this setting. Create `{{ic|~/.config/autostart/nvidia-fan-speed.desktop}}`{=mediawiki} and
@@ -480,66 +480,68 @@ the following script and make it [executable](executable "executable"){.wikilink
 
 ```{=mediawiki}
 {{hc|/usr/local/bin/nvidia-undervolt.py|2=
-#!/bin/env python
+#!/usr/bin/env python
 
-from pynvml import *
 from ctypes import byref
 
-nvmlInit()
+import pynvml as nvml
 
-# This sets the GPU to adjust - if this gives you errors or you have multiple GPUs, set to 1 or try other values.
-myGPU = nvmlDeviceGetHandleByIndex(0)
-##print(f"myGPU value: {myGPU}")
+# The GPU to adjust. With several GPUs, try other indices.
+GPU_INDEX = 0
 
-# Get the minimum and maximum power values allowed.
-##min_power, max_power = nvmlDeviceGetPowerManagementLimitConstraints(myGPU)
-##print(f"Allowed range: {min_power} mW to {max_power} mW")
+# Clock range in MHz. Supported clocks: nvidia-smi -q -d SUPPORTED_CLOCKS
+LOCKED_CLOCKS_MHZ = ''(210, 2175)''
 
-# The power limit can be set below in mW - 216W becomes 216000, etc.
-# This value must be within the minimum and maximum allowed power limits.
-# Remove or comment out the line below if you do not want to adjust power limits.
-nvmlDeviceSetPowerManagementLimit(myGPU, 000000)
+# Power limit in mW (216 W = 216000), must be within the allowed range (printed in stdout). 
+# None keeps the driver's default.
+POWER_LIMIT_mW = None
 
-# Define the minimum and maximum clocks allowed.
-# The clocks supported by your GPU can be verified with:
-# nvidia-smi -q -d SUPPORTED_CLOCKS
-nvmlDeviceSetGpuLockedClocks(myGPU,''210'',''2340'')
+# Core clock offset in MHz per P-state: the voltage-frequency curve is lifted by this much,
+# e.g. with +300 the voltage originally used at 1875 MHz is used at 1875 + 300 = 2175 MHz.
+# {PState: Offset}
+CORE_OFFSETS_MHZ = ''{0: 300, 3: 255}''
 
-####################################
-# ============ P0 State ============
-####################################
+# Memory clock offset per P-state. Use twice the desired offset: 2000 runs 8000 MHz memory
+# at 8000 + 2000 / 2 = 9000 MHz. Empty: no memory offsets.
+# {PState: Offset}
+MEMORY_OFFSETS_MHZ = {}
 
-# ============ Memory ============
-# Uncomment and edit this section if desired.
-# Note: The memory clock offset should be **multiplied by 2**.
-# E.g. a desired offset of 500 means inserting 
-# a value of 1000 in the clockOffsetMHz line.
 
-##infoMemP0 = c_nvmlClockOffset_t()
-##infoMemP0.version = nvmlClockOffset_v1
-##infoMemP0.type = NVML_CLOCK_MEM
-##infoMemP0.pstate = NVML_PSTATE_0
-##infoMemP0.clockOffsetMHz = ''2000''
-### This offset is simply how much faster your memory will run.
-### E.g. instead of running at 8000 MHz, 
-### the memory will run at 8000 + (2000 / 2) = 9000 MHz.
+def set_offset(gpu, clock_type, pstate, mhz):
+    offset = nvml.c_nvmlClockOffset_t()
+    offset.version = nvml.nvmlClockOffset_v1
+    offset.type = clock_type
+    offset.pstate = getattr(nvml, f"NVML_PSTATE_{pstate}")
+    offset.clockOffsetMHz = mhz
+    nvml.nvmlDeviceSetClockOffsets(gpu, byref(offset))
 
-##nvmlDeviceSetClockOffsets(myGPU, byref(infoMemP0))
 
-# ============ Graphics =============
-infoGraphicsP0 = c_nvmlClockOffset_t()
-infoGraphicsP0.version = nvmlClockOffset_v1
-infoGraphicsP0.type = NVML_CLOCK_GRAPHICS
-infoGraphicsP0.pstate = NVML_PSTATE_0
-infoGraphicsP0.clockOffsetMHz = ''270''
-## What this offset means is: The frequency-voltage 
-## curve is lifted up by 270 MHz.
-## E.g. the voltage value originally assigned to 2070 MHz 
-## will now be used at 2070 + 270 = 2340 MHz.
+def main():
+    nvml.nvmlInit()
+    try:
+        gpu = nvml.nvmlDeviceGetHandleByIndex(GPU_INDEX)
 
-nvmlDeviceSetClockOffsets(myGPU, byref(infoGraphicsP0))
+        min_power, max_power = nvml.nvmlDeviceGetPowerManagementLimitConstraints(gpu)
+        print(f"Allowed power limit: {min_power} mW to {max_power} mW")
+        if POWER_LIMIT_mW is not None:
+            nvml.nvmlDeviceSetPowerManagementLimit(gpu, POWER_LIMIT_mW)
+            print(f"Power limit: {POWER_LIMIT_mW} mW")
 
-nvmlShutdown()
+        nvml.nvmlDeviceSetGpuLockedClocks(gpu, *LOCKED_CLOCKS_MHZ)
+        print(f"Locked clocks: {LOCKED_CLOCKS_MHZ[0]} to {LOCKED_CLOCKS_MHZ[1]} MHz")
+
+        for pstate, mhz in CORE_OFFSETS_MHZ.items():
+            set_offset(gpu, nvml.NVML_CLOCK_GRAPHICS, pstate, mhz)
+            print(f"P{pstate} core offset: +{mhz} MHz")
+        for pstate, mhz in MEMORY_OFFSETS_MHZ.items():
+            set_offset(gpu, nvml.NVML_CLOCK_MEM, pstate, mhz)
+            print(f"P{pstate} memory offset: +{mhz} MHz")
+    finally:
+        nvml.nvmlShutdown()
+
+
+if __name__ == "__main__":
+    main()
 }}
 ```
 The details of the functions used can be read in the `{{ic|Device Commands}}`{=mediawiki} section of the [NVML API
@@ -584,7 +586,7 @@ WantedBy=graphical.target
 Finally, [enable](enable "enable"){.wikilink} the service so your settings are applied every time the system boots up.
 
 ```{=mediawiki}
-{{Note|Not enabling {{ic|nvidia-persistenced.service}} allows the GPU to be powered off, meaning your undervolting settings would be reset when it powers up again.}}
+{{Note|Not enabling {{ic|nvidia-persistenced.service}} allows the GPU to be powered off without reapplying its state afterwards, meaning your undervolting settings would be reset when it powers up again.}}
 ```
 ## Kernel module parameters {#kernel_module_parameters}
 

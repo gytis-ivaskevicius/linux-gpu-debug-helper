@@ -42,10 +42,19 @@ default.
 
 ## Compositor configuration {#compositor_configuration}
 
-### KDE Plasma {#kde_plasma}
+### COSMIC
 
-See [KDE#HDR](KDE#HDR "KDE#HDR"){.wikilink}.
+The [COSMIC](COSMIC "COSMIC"){.wikilink} developers have [promised HDR
+support](https://blog.system76.com/post/may-flowers-spring-cosmic-showers) in the initial stable release.
 
+### GNOME
+
+Enable HDR in GNOME\'s display settings. The HDR toggle is per-monitor and is located next to the resolution and refresh
+rate setting.
+
+```{=mediawiki}
+{{Note|Gamescope HDR appears "washed out" with GNOME as GNOME lacks scRGB or support for the {{ic|frog-color-management-v1}} protocol [https://gitlab.gnome.org/GNOME/mutter/-/issues/4083] [https://github.com/ValveSoftware/gamescope/issues/1825]. See [[#With Gamescope]]}}
+```
 ### Hyprland
 
 Hyprland \>= 0.55 will automatically switch to HDR mode in its default configuration, when the monitor and fullscreen
@@ -65,19 +74,38 @@ hl.monitor({
 }) }}
 
 Additional settings can be found on the Hyprland wiki: [monitor color
-management](https://wiki.hypr.land/Configuring/Basics/Monitors/#color-management-presets), [render
-variables](https://wiki.hypr.land/Configuring/Basics/Variables/#render).
+management](https://wiki.hypr.land/configuring/core/monitors/colors/#color-management-presets), [render
+variables](https://wiki.hypr.land/configuring/core/config-options/#render).
 
-### GNOME
+### KDE Plasma {#kde_plasma}
 
-Ensure `{{pkg|mutter}}`{=mediawiki} is \>= 48.0.
+See [KDE#HDR](KDE#HDR "KDE#HDR"){.wikilink}.
 
-Enable HDR in GNOME\'s display settings. The HDR toggle is per-monitor and is located next to the resolution and refresh
-rate setting.
+### Labwc
 
-```{=mediawiki}
-{{Note|Gamescope HDR appears "washed out" with GNOME as GNOME lacks scRGB or support for the {{ic|frog-color-management-v1}} protocol [https://gitlab.gnome.org/GNOME/mutter/-/issues/4083] [https://github.com/ValveSoftware/gamescope/issues/1825]. See [[#With Gamescope]]}}
-```
+Add `{{ic|yes}}`{=mediawiki} to HDR support on outputs when configuring them, where supported by the particular output
+device and display. Default is `{{ic|no}}`{=mediawiki}. Additionally requires the Vulkan backend. Can be set via
+`{{ic|WLR_RENDERER{{=}}`{=mediawiki}vulkan}} in `{{ic|~/.config/labwc/environment}}`{=mediawiki}.
+
+### Mango
+
+HDR is only supported in wl-only branch, since it requires the Vulkan renderer but scenefx is not supported yet.
+
+### river
+
+Supported out of the box.
+
+### sway
+
+Add `{{ic|render_bit_depth 10}}`{=mediawiki} and `{{ic|hdr off}}`{=mediawiki} to the outputs\'s config in your sway
+config file, and start sway with `{{ic|WLR_RENDERER{{=}}`{=mediawiki}vulkan}} environment variable set.
+
+Setup a binding to toggle hdr or toggle manually i.e.: `{{ic|swaymsg output DP-1 hdr toggle}}`{=mediawiki}.
+
+### Wayfire
+
+Add `{{ic|<output>.hdr True}}`{=mediawiki} to your config in your Wayfire config file
+
 ### Gamescope with Steam session {#gamescope_with_steam_session}
 
 Valve\'s Steam compositor [gamescope](gamescope "gamescope"){.wikilink} offers experimental HDR support. Following these
@@ -117,8 +145,8 @@ Log out and select the *Steam Big Picture* in your login manager and log in.
 1.  Go to a new TTY by pressing `{{ic|Ctrl+Alt+F2}}`{=mediawiki}
 2.  Log in and run `{{ic|gamescope-session-plus steam}}`{=mediawiki} to start the [standalone steam
     session](https://github.com/ChimeraOS/gamescope-session) in HDR.
-    - If networking does not work you can fix it by installing and enabling
-      [NetworkManager](NetworkManager "NetworkManager"){.wikilink}.
+3.  If networking does not work, you can work-around by installing and enabling
+    [NetworkManager](NetworkManager "NetworkManager"){.wikilink}.
 
 #### Configure Steam {#configure_steam}
 
@@ -128,18 +156,6 @@ Log out and select the *Steam Big Picture* in your login manager and log in.
 4.  Set Game Resolution to match your monitor otherwise it will launch at Steam Deck native resolution.
 5.  Click Play to start the game. Check the in-game settings to see if the HDR setting is available and enable it.
 6.  To switch back to your normal session, select *Power* and *Switch to desktop mode* from the Steam menu.
-
-### COSMIC
-
-The [COSMIC](COSMIC "COSMIC"){.wikilink} developers have [promised HDR
-support](https://blog.system76.com/post/may-flowers-spring-cosmic-showers) in the initial stable release.
-
-### sway
-
-Add `{{ic|render_bit_depth 10}}`{=mediawiki} and `{{ic|hdr off}}`{=mediawiki} to the outputs\'s config in your sway
-config file, and start sway with `{{ic|WLR_RENDERER{{=}}`{=mediawiki}vulkan}} environment variable set.
-
-Setup a binding to toggle hdr or toggle manually i.e.: `{{ic|swaymsg output DP-1 hdr toggle}}`{=mediawiki}.
 
 ## Application configuration {#application_configuration}
 

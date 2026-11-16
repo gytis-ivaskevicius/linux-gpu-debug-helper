@@ -24,6 +24,14 @@ To permit sunshine to emulate input devices, for example to create a virtual mou
 For \<26.05 stable branch system versions, you need to also enable and create the `uinput` kernel module and user group.
 `{{File|3=hardware.uinput.enable = true;|name=/etc/nixos/configuration.nix|lang=nix}}`{=mediawiki}
 
+##### DualShock controller support {#dualshock_controller_support}
+
+DualShock controllers show up as uhid devices, not simply uinput devices, when connected to a Linux machine. Therefore
+they require a udev rule for sunshine to emulate them.
+`{{File|name=/etc/nixos/configuration.nix|3=services.udev.extraRules = ''
+  KERNEL=="uhid", GROUP="input", MODE="0660", OPTIONS+="static_node=uhid", TAG+="uaccess"
+'';|lang=nix}}`{=mediawiki}
+
 ## Connecting to the host {#connecting_to_the_host}
 
 When installed via the NixOS module, Sunshine is configured as a Systemd user unit, and will start automatically on

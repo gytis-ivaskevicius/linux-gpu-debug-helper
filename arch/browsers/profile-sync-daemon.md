@@ -138,8 +138,8 @@ and if any recovery snapshots have been created.
 
 The package provided re-sync timer triggers once per hour. Users may optionally redefine this behavior simply by
 [extending the systemd unit](Systemd#Editing_provided_units "extending the systemd unit"){.wikilink}. The example below
-changes the timer to sync once every ten minutes (note that `{{ic|OnUnitActiveSec}}`{=mediawiki} needs to be cleared
-before being re-assigned [1](https://bugzilla.redhat.com/show_bug.cgi?id=756787#c9)):
+changes the timer to sync once every ten minutes (note that `{{ic|OnCalendar}}`{=mediawiki} needs to be cleared before
+being re-assigned [1](https://bugzilla.redhat.com/show_bug.cgi?id=756787#c9)):
 
 ```{=mediawiki}
 {{hc|~/.config/systemd/user/psd-resync.timer.d/frequency.conf|2=
@@ -147,8 +147,8 @@ before being re-assigned [1](https://bugzilla.redhat.com/show_bug.cgi?id=756787#
 Description=Timer for Profile-sync-daemon - 10min
 
 [Timer]
-OnUnitActiveSec=
-OnUnitActiveSec=10min
+OnCalendar=
+OnCalendar=*:0/10
 }}
 ```
 See `{{man|5|systemd.timer}}`{=mediawiki} for additional options.

@@ -23,7 +23,7 @@ here](UWSM "Options for configuring UWSM may be found here"){.wikilink}. Also se
 here](https://wiki.hypr.land/Useful-Utilities/Systemd-start/#uwsm).
 
 ```{=mediawiki}
-{{file|||<nowiki>
+{{file|3=<nowiki>
 {
   programs.hyprland = {
     enable = true;
@@ -87,7 +87,7 @@ If you wish to run a development version of Hyprland, you can easily do so by ad
 demonstrated below:
 
 ```{=mediawiki}
-{{file|flake.nix|nix|<nowiki>
+{{file|3=<nowiki>
 {
   inputs.hyprland.url = "github:hyprwm/Hyprland";
   # ...
@@ -102,10 +102,10 @@ demonstrated below:
     };
   };
 }
-</nowiki>}}
+</nowiki>|name=flake.nix|lang=nix}}
 ```
 ```{=mediawiki}
-{{file|configuration.nix|nix|<nowiki>
+{{file|3=<nowiki>
 {inputs, pkgs, ...}: {
   programs.hyprland = {
     enable = true;
@@ -115,7 +115,7 @@ demonstrated below:
     portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
   };
 }
-</nowiki>}}
+</nowiki>|name=configuration.nix|lang=nix}}
 ```
 If you experience performance drops in video games or graphics tools like Blender on stable NixOS, then it\'s likely a
 [Mesa](Mesa "Mesa"){.wikilink} version mismatch with Hyprland and the rest of your system. This can be fixed by
@@ -144,26 +144,26 @@ dependency not supplied by Hydra. Note that the setting has to be enabled **befo
 (meaning you should rebuild at least once before adding the flake input).
 
 ```{=mediawiki}
-{{file|configuration.nix|nix|<nowiki>
+{{file|3=<nowiki>
 {
   nix.settings = {
     substituters = ["https://hyprland.cachix.org"];
     trusted-public-keys = ["hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="];
   };
 }
-</nowiki>}}
+</nowiki>|name=configuration.nix|lang=nix}}
 ```
 ### Screensharing
 
 ```{=mediawiki}
-{{file|configuration.nix|nix|<nowiki>
+{{file|3=<nowiki>
 {
   xdg.portal = {
     enable = true;
     extraPortals = with pkgs; [ xdg-desktop-portal-hyprland ];
   };
 }
-</nowiki>}}
+</nowiki>|name=configuration.nix|lang=nix}}
 ```
 ### Display Manager Support {#display_manager_support}
 
@@ -270,7 +270,7 @@ which allows for more flexibility. The following shows a configuration in nix fo
 `       ];`\
 `     };`\
 `   };`\
-` }; ||name=/etc/nixos/home.nix|lang=nix}}`
+` }; |name=/etc/nixos/home.nix|lang=nix}}`
 
 ```{=mediawiki}
 {{File|3=wayland.windowManager.hyprland = {
@@ -340,7 +340,7 @@ The [Home Manager](Home_Manager "Home Manager"){.wikilink} module for Hyprland s
 use these plugins it is recommended to use the Hyprland flake instead of the Nixpkgs version, and to use the [Home
 Manager](Home_Manager "Home Manager"){.wikilink} module for configuration.
 
-Add the flake into your flake inputs: `{{file|flake.nix|nix|<nowiki>
+Add the flake into your flake inputs: `{{file|3=<nowiki>
 {
   inputs = {
     hyprland.url = "github:hyprwm/Hyprland";
@@ -353,12 +353,12 @@ Add the flake into your flake inputs: `{{file|flake.nix|nix|<nowiki>
     # ...
   }
 }
-</nowiki>}}`{=mediawiki}
+</nowiki>|name=flake.nix|lang=nix}}`{=mediawiki}
 
 Then, add the plugin using the hyprland-plugins input:
 
 ```{=mediawiki}
-{{file|/etc/nixos/home.nix or ~/.config/home-manager/home.nix|nix|<nowiki>
+{{file|3=<nowiki>
 {inputs, pkgs, ...}: {
   wayland.windowManager.hyprland = {
     enable = true;
@@ -368,7 +368,7 @@ Then, add the plugin using the hyprland-plugins input:
     ];
   };
 }
-</nowiki>}}
+</nowiki>|name=/etc/nixos/home.nix or ~/.config/home-manager/home.nix|lang=nix}}
 ```
 [List of plugins](https://github.com/hyprland-community/awesome-hyprland#plugins)
 
@@ -382,19 +382,18 @@ If swaylock/waylock cannot be unlocked with the correct password:
 
 ### Electron applications defaulting to X11 rather than Wayland {#electron_applications_defaulting_to_x11_rather_than_wayland}
 
-Set the environment variable `NIXOS_OZONE_WL` to \"1\" in your NixOS configuration:
-`{{file|configuration.nix|nix|<nowiki>
+Set the environment variable `NIXOS_OZONE_WL` to \"1\" in your NixOS configuration: `{{file|3=<nowiki>
 {
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 }
-</nowiki>}}`{=mediawiki}
+</nowiki>|name=configuration.nix|lang=nix}}`{=mediawiki}
 
 ### Theme Support {#theme_support}
 
 To make themes consistent in Hyprland, you can either use Home Manager like this:
 
 ```{=mediawiki}
-{{file|/etc/nixos/home.nix or ~/.config/home-manager/home.nix|nix|<nowiki>
+{{file|3=<nowiki>
 {
   home.pointerCursor = {
     gtk.enable = true;
@@ -423,16 +422,16 @@ To make themes consistent in Hyprland, you can either use Home Manager like this
     };
   };
 }
-</nowiki>}}
+</nowiki>|name=/etc/nixos/home.nix or ~/.config/home-manager/home.nix|lang=nix}}
 ```
-or set themes using dconf in your Hyprland configuration file: `{{file|hyprland.conf|conf|<nowiki>
+or set themes using dconf in your Hyprland configuration file: `{{file|3=<nowiki>
 exec-once = dconf write /org/gnome/desktop/interface/gtk-theme "'Adwaita'"
 exec-once = dconf write /org/gnome/desktop/interface/icon-theme "'Flat-Remix-Red-Dark'"
 exec-once = dconf write /org/gnome/desktop/interface/document-font-name "'Noto Sans Medium 11'"
 exec-once = dconf write /org/gnome/desktop/interface/font-name "'Noto Sans Medium 11'"
 exec-once = dconf write /org/gnome/desktop/interface/monospace-font-name "'Noto Sans Mono Medium 11'"
-</nowiki>}}`{=mediawiki}You may also install graphical tools such as gnome tweaks or nwg-look to set the themes
-manually.
+</nowiki>|name=hyprland.conf|lang=ini}}`{=mediawiki}You may also install graphical tools such as gnome tweaks or
+nwg-look to set the themes manually.
 
 ## See also {#see_also}
 

@@ -30,16 +30,16 @@ decoding](#Video_acceleration "accelerated video decoding"){.wikilink}.
   - The *modesetting* driver included in the `{{Pkg|xorg-server}}`{=mediawiki} package is the recommended choice for
     most Xorg systems using the `{{ic|amdgpu}}`{=mediawiki} kernel driver. It uses the DRI driver for acceleration via
     *glamor*.
-  - The `{{Pkg|xf86-video-amdgpu}}`{=mediawiki} package provides the legacy AMD-specific DDX driver. This package is
-    generally not recommended (see note below). However, `{{Pkg|xf86-video-amdgpu}}`{=mediawiki} could be required to
-    resolve hardware-specific issues on some AMD hardware, like *Southern Islands*.
-- For [Vulkan](Vulkan "Vulkan"){.wikilink} support install `{{Pkg|vulkan-radeon}}`{=mediawiki}
+  - The `{{Pkg|xf86-video-amdgpu}}`{=mediawiki} package provides the legacy DDX driver. This package is generally not
+    necessary (see note below). However, `{{Pkg|xf86-video-amdgpu}}`{=mediawiki} could be required to resolve
+    generation-specific issues, like *Southern Islands*.
+- For [Vulkan](Vulkan "Vulkan"){.wikilink} support, install `{{Pkg|vulkan-radeon}}`{=mediawiki}
   (`{{Pkg|lib32-vulkan-radeon}}`{=mediawiki} for 32-bit applications).
 
 ```{=mediawiki}
 {{Note|1=<nowiki/>
 * Hardware-specific {{ic|xf86-video-*}} DDX drivers on [[Xorg]] have been largely deprecated in favour of the fallback {{man|4|modesetting}} driver (see e.g. [[Intel graphics#Installation]] and [[Nouveau#Installation]] notes).
-* While the modesetting driver has been known to introduce screen tearing issues [https://forums.freebsd.org/threads/x-doesnt-work-amdgpu.79856/post-506575] [https://bbs.archlinux.org/viewtopic.php?id=289487], it has since [https://gitlab.freedesktop.org/xorg/xserver/-/merge_requests/1006 this merge request] also supported the {{ic|TearFree}} feature, thus reducing the need of the {{Pkg|xf86-video-amdgpu}} driver.
+* While the modesetting driver has been known to introduce screen tearing issues [https://forums.freebsd.org/threads/x-doesnt-work-amdgpu.79856/post-506575] [https://bbs.archlinux.org/viewtopic.php?id=289487], an [https://gitlab.freedesktop.org/xorg/xserver/-/merge_requests/1006 accepted merge request] in Xorg adds support for the {{ic|TearFree}} feature, thus reducing the need of the {{Pkg|xf86-video-amdgpu}} driver for users willing to use {{AUR|xorg-server-git}}.
 }}
 ```
 ### Experimental
@@ -50,7 +50,7 @@ Install the `{{AUR|mesa-git}}`{=mediawiki} package, which provides the DRI drive
 
 - For 32-bit application support, also install the `{{AUR|lib32-mesa-git}}`{=mediawiki} package from the *mesa-git*
   repository or the [AUR](AUR "AUR"){.wikilink}.
-- For the legacy AMD-specific DDX driver (which provides 2D acceleration in [Xorg](Xorg "Xorg"){.wikilink}), install the
+- For the legacy DDX driver (which provides 2D acceleration in [Xorg](Xorg "Xorg"){.wikilink}), install the
   `{{AUR|xf86-video-amdgpu-git}}`{=mediawiki} package.
 - For [Vulkan](Vulkan "Vulkan"){.wikilink} support using the *mesa-git* repository, install the *vulkan-radeon-git*
   package. Optionally install the *lib32-vulkan-radeon-git* package for 32-bit application support. This should not be
@@ -111,9 +111,6 @@ Make sure `{{ic|amdgpu}}`{=mediawiki} has been set as first module in the
 
 ##### Set kernel module parameters {#set_kernel_module_parameters}
 
-```{=mediawiki}
-{{Remove|When [https://lists.freedesktop.org/archives/dri-devel/2025-November/536754.html upstream changes] making AMDGPU enabled for SI and CIK, this section will be valid only for pre 6.19 kernels. Add a note about it when 6.19 released.}}
-```
 For Southern Islands (SI) use the `{{ic|1=si_support=1}}`{=mediawiki} [kernel module
 parameter](kernel_module_parameter "kernel module parameter"){.wikilink}, for Sea Islands (CIK) use
 `{{ic|1=cik_support=1}}`{=mediawiki}:
@@ -142,9 +139,9 @@ When building or compiling a [kernel](kernel "kernel"){.wikilink}, `{{ic|1=CONFI
 ### ACO compiler {#aco_compiler}
 
 The [ACO compiler](https://steamcommunity.com/games/221410/announcements/detail/1602634609636894200) is an open source
-shader compiler created and developed by [Valve Corporation](wikipedia:Valve_Corporation "Valve Corporation"){.wikilink}
+shader compiler created and developed by [Valve Corporation](Wikipedia:Valve_Corporation "Valve Corporation"){.wikilink}
 to directly compete with the [LLVM compiler](https://llvm.org/), as well as [Windows
-10](wikipedia:Windows_10 "Windows 10"){.wikilink}. It offers lesser compilation time and also performs better while
+10](Wikipedia:Windows_10 "Windows 10"){.wikilink}. It offers lesser compilation time and also performs better while
 gaming than LLVM.
 
 Some benchmarks can be seen on [GitHub](https://gist.github.com/pendingchaos/aba1e4c238cf039d17089f29a8c6aa63) and
@@ -600,31 +597,18 @@ Section "Screen"
 EndSection
 }}
 ```
-### Screen artifacts and frequency problem {#screen_artifacts_and_frequency_problem}
+### Screen artifacts in Chromium {#screen_artifacts_in_chromium}
 
 ```{=mediawiki}
-{{Remove|All bug reports are closed and it appears to be fixed in 6.12.9.}}
+{{Remove|This issue might have also been fixed with the 6.12.9 kernel update.}}
 ```
-[Dynamic power management](ATI#Dynamic_power_management "Dynamic power management"){.wikilink} may cause screen
-artifacts to appear when displaying to monitors at higher frequencies (anything above 60Hz) due to issues in the way GPU
-clock speeds are
-managed[4](https://bugs.freedesktop.org/show_bug.cgi?id=96868)[5](https://gitlab.freedesktop.org/drm/amd/-/issues/234).
-
-A workaround [6](https://bugs.freedesktop.org/show_bug.cgi?id=96868#c13) is to set the `{{ic|high}}`{=mediawiki} or
-`{{ic|low}}`{=mediawiki} performance level as described in [#Performance
-levels](#Performance_levels "#Performance levels"){.wikilink}.
-
-Changing the kernel version can also help eliminate this issue. For example, it appears to be fixed in 6.12.9.
-
-#### Artifacts in Chromium {#artifacts_in_chromium}
-
-If you see artifacts in [Chromium](Chromium "Chromium"){.wikilink}, forcing the vulkan-based backend might help. Go to
+If you see artifacts in [Chromium](Chromium "Chromium"){.wikilink}, forcing the Vulkan-based backend might help. Go to
 `{{ic|chrome://flags}}`{=mediawiki} and *enable* `{{ic|#ignore-gpu-blocklist}}`{=mediawiki} and
 `{{ic|#enable-vulkan}}`{=mediawiki}.
 
 ### R9 390 series poor performance and/or instability {#r9_390_series_poor_performance_andor_instability}
 
-If you experience issues [7](https://gitlab.freedesktop.org/mesa/mesa/-/issues/1222) with a AMD R9 390 series graphics
+If you experience issues [4](https://gitlab.freedesktop.org/mesa/mesa/-/issues/1222) with a AMD R9 390 series graphics
 card, set
 `{{ic|1=radeon.cik_support=0 radeon.si_support=0 amdgpu.cik_support=1 amdgpu.si_support=1 amdgpu.dc=1}}`{=mediawiki} as
 [kernel parameters](kernel_parameters "kernel parameters"){.wikilink} to force the use of amdgpu driver instead of
@@ -637,10 +621,10 @@ parameters](kernel_parameters "kernel parameters"){.wikilink}.
 ### Freezes with \"\[drm\] IP block:gmc_v8_0 is hung!\" kernel error {#freezes_with_drm_ip_blockgmc_v8_0_is_hung_kernel_error}
 
 If you experience freezes and kernel crashes during a GPU intensive task with the kernel error \" \[drm\] IP
-block:gmc_v8_0 is hung!\" [8](https://gitlab.freedesktop.org/drm/amd/issues/226), a workaround is to set
+block:gmc_v8_0 is hung!\" [5](https://gitlab.freedesktop.org/drm/amd/issues/226), a workaround is to set
 `{{ic|1=amdgpu.vm_update_mode=3}}`{=mediawiki} as [kernel parameters](kernel_parameters "kernel parameters"){.wikilink}
 to force the GPUVM page tables update to be done using the CPU. Downsides are listed here
-[9](https://gitlab.freedesktop.org/drm/amd/-/issues/226#note_308665).
+[6](https://gitlab.freedesktop.org/drm/amd/-/issues/226#note_308665).
 
 ### Screen flickering white/gray {#screen_flickering_whitegray}
 
@@ -651,7 +635,7 @@ When you change resolution or connect to an external monitor, if the screen flic
 
 [Dynamic power management](ATI#Dynamic_power_management "Dynamic power management"){.wikilink} may cause a complete
 system freeze whilst gaming due to issues in the way GPU clock speeds are managed.
-[10](https://gitlab.freedesktop.org/drm/amd/-/issues/716) A workaround is to set the `{{ic|high}}`{=mediawiki}
+[7](https://gitlab.freedesktop.org/drm/amd/-/issues/716) A workaround is to set the `{{ic|high}}`{=mediawiki}
 performance level as described in [#Performance levels](#Performance_levels "#Performance levels"){.wikilink}.
 
 ### WebRenderer (Firefox) corruption {#webrenderer_firefox_corruption}
@@ -669,18 +653,17 @@ based TVs, this means setting this to \"Standard\" instead of \"Optimal\".
 ### Issues with power management / dynamic re-activation of a discrete amdgpu graphics card {#issues_with_power_management_dynamic_re_activation_of_a_discrete_amdgpu_graphics_card}
 
 If you encounter issues where the kernel driver is loaded, but the discrete graphics card still is not available for
-games or becomes disabled during use (similar to [11](https://gitlab.freedesktop.org/drm/amd/-/issues/1820)), you can
+games or becomes disabled during use (similar to [8](https://gitlab.freedesktop.org/drm/amd/-/issues/1820)), you can
 workaround the issue by setting the [kernel parameter](kernel_parameter "kernel parameter"){.wikilink}
 `{{ic|1=amdgpu.runpm=0}}`{=mediawiki}, which prevents the dGPU from being powered down dynamically at runtime.
 
 ### Frozen or unresponsive display (flip_done timed out) {#frozen_or_unresponsive_display_flip_done_timed_out}
 
-A bug in the amdgpu driver may stop the display from updating
-[12](https://gitlab.freedesktop.org/drm/amd/-/issues/4141). It is suggested to append the
-`{{ic|1=amdgpu.dcdebugmask=0x10}}`{=mediawiki} (which disables Panel self refresh v1 and \"Panel Self
-Refresh-Selectively Updated\") or `{{ic|1=amdgpu.dcdebugmask=0x12}}`{=mediawiki} (which disables Panel self refresh and
-memory stutter mode) [kernel parameter](kernel_parameter "kernel parameter"){.wikilink} as a
-workaround[13](https://github.com/torvalds/linux/blob/9b2ffa6148b1e4468d08f7e0e7e371c43cac9ffe/drivers/gpu/drm/amd/include/amd_shared.h#L259).
+A bug in the amdgpu driver may stop the display from updating [9](https://gitlab.freedesktop.org/drm/amd/-/issues/4141).
+It is suggested to append the `{{ic|1=amdgpu.dcdebugmask=0x10}}`{=mediawiki} (which disables Panel self refresh v1 and
+\"Panel Self Refresh-Selectively Updated\") or `{{ic|1=amdgpu.dcdebugmask=0x12}}`{=mediawiki} (which disables Panel self
+refresh and memory stutter mode) [kernel parameter](kernel_parameter "kernel parameter"){.wikilink} as a
+workaround[10](https://github.com/torvalds/linux/blob/9b2ffa6148b1e4468d08f7e0e7e371c43cac9ffe/drivers/gpu/drm/amd/include/amd_shared.h#L259).
 
 ### kfd fails to initialize {#kfd_fails_to_initialize}
 
@@ -698,12 +681,12 @@ In the system journal or the kernel message keyring a critical level error messa
 by looking up your GPU or by using a GPU diagnostic utility such as `{{pkg|amdgpu_top}}`{=mediawiki})
 
 This means that your GPU is not supported in kfd and will not work with
-ROCm.[14](https://github.com/RadeonOpenCompute/ROCm/issues/1148#issuecomment-747849592)[15](https://www.reddit.com/r/linuxquestions/comments/yhbbiz/kfd_kfd_amdgpu_topaz_not_supported_in_kfd/)
+ROCm.[11](https://github.com/RadeonOpenCompute/ROCm/issues/1148#issuecomment-747849592)[12](https://www.reddit.com/r/linuxquestions/comments/yhbbiz/kfd_kfd_amdgpu_topaz_not_supported_in_kfd/)
 
 #### \"PCI rejects atomics\" {#pci_rejects_atomics}
 
 On GCN 4 GPUs, your CPU must support PCIe atomics and the slot that the GPU is in supports at least PCIe
-3.0.[16](https://github.com/ROCm/ROCm/issues/2224#issuecomment-2299689450) If these requirements are not met, you will
+3.0.[13](https://github.com/ROCm/ROCm/issues/2224#issuecomment-2299689450) If these requirements are not met, you will
 encounter this message: `{{hc|# dmesg {{!}}`{=mediawiki} grep kfd\| kfd kfd: amdgpu: skipped device 1002:67e3, PCI
 rejects atomics 730\<0 }}
 
@@ -717,15 +700,15 @@ have lanes coming from the chipset and not the CPU.
 ### MCLK (pp_dpm_mclk) being locked at MAX (875Mhz or 1000Mhz) or MIN (96Mhz) {#mclk_pp_dpm_mclk_being_locked_at_max_875mhz_or_1000mhz_or_min_96mhz}
 
 On high resolutions and refresh rates, the MCLK (VRAM / memory clock) values may be locked at the highest clock rate
-(875Mhz or 1000Mhz) [17](https://gitlab.freedesktop.org/drm/amd/-/issues/1403)
-[18](https://gitlab.freedesktop.org/drm/amd/-/issues/2646), causing higher GPU idle power draw.
+(875Mhz or 1000Mhz) [14](https://gitlab.freedesktop.org/drm/amd/-/issues/1403)
+[15](https://gitlab.freedesktop.org/drm/amd/-/issues/2646), causing higher GPU idle power draw.
 
 In some cases, MCLK values may be locked at the lowest clock rate (96MHz), causing low performance in games
-[19](https://gitlab.freedesktop.org/drm/amd/-/issues/2657) [20](https://gitlab.freedesktop.org/drm/amd/-/issues/2611).
+[16](https://gitlab.freedesktop.org/drm/amd/-/issues/2657) [17](https://gitlab.freedesktop.org/drm/amd/-/issues/2611).
 
 When using [variable refresh rate](variable_refresh_rate "variable refresh rate"){.wikilink} technology (such as
 FreeSync), the problem may also manifest, particularly being locked at the lowest clock rate.
-[21](https://gitlab.freedesktop.org/drm/amd/-/issues/4707)
+[18](https://gitlab.freedesktop.org/drm/amd/-/issues/4707)
 
 Those problems are likely due to a monitor not using Coordinated Video Timings (CVT) with a low V-Blank value for the
 affected resolutions and refresh rates. See [this gist](https://gist.github.com/Rend0e/3bddac4285dc1f4fbe303f326f36f6cc)
@@ -770,13 +753,21 @@ for the VRAM to be buffered by swapping out enough RAM before the system is susp
 * If you are still getting crashes with similar dmesg logs, consider disabling GFXOFF (see [https://gitlab.freedesktop.org/drm/amd/-/issues/3067#note_2959002])
 }}
 ```
+```{=mediawiki}
+{{Remove|The issue in the last thread linked above is still open, with high activity, and with likely a large overlap of different bugs with dmesg logs similar to the one below.
+
+That said, as per the arguments above, it seems the actual contents of this section have now become superfluous.
+
+Ideally, another subsection addressing the ongoing problems should be created---with a different title---by people with expertise on the topic.
+}}
+```
 There is a bug in the amdgpu module, due to which the video core frequencies can be higher than those declared by the
 manufacturer, which can cause system instability during the game, when exiting sleep, when rebooting.
 
 The problem has been noticed on RDNA 3 GPUs (7XXX Models)
-[22](https://www.reddit.com/r/linux_gaming/comments/1dyhizb/fyi_for_amd_card_owners_the_linux_kernel_is/)
-[23](https://wiki.gentoo.org/wiki/AMDGPU#Frequent_and_Sporadic_Crashes)
-[24](https://gitlab.freedesktop.org/drm/amd/-/issues/3131).
+[19](https://www.reddit.com/r/linux_gaming/comments/1dyhizb/fyi_for_amd_card_owners_the_linux_kernel_is/)
+[20](https://wiki.gentoo.org/wiki/AMDGPU#Frequent_and_Sporadic_Crashes)
+[21](https://gitlab.freedesktop.org/drm/amd/-/issues/3131).
 
 In dmesg you can see logs like theese:
 
@@ -836,7 +827,7 @@ It can be done by setting the following [kernel parameter](kernel_parameter "ker
 ### System freezes or reboots when idle {#system_freezes_or_reboots_when_idle}
 
 Issues with some PowerPlay features, such as [GFXOFF](https://www.phoronix.com/news/AMDGPU-GFXOFF-Patches) can cause
-frequent, unrecoverable driver crashes[25](https://forum.endeavouros.com/t/random-crashes-amdgpu/70453). They coincide
+frequent, unrecoverable driver crashes[22](https://forum.endeavouros.com/t/random-crashes-amdgpu/70453). They coincide
 with idle GPU usage on a multi-monitor setup, and especially waking up from sleep mode.
 
 A well-known solution is appending a kernel parameter (as described in [#Boot
