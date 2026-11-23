@@ -102,6 +102,11 @@ config file, and start sway with `{{ic|WLR_RENDERER{{=}}`{=mediawiki}vulkan}} en
 
 Setup a binding to toggle hdr or toggle manually i.e.: `{{ic|swaymsg output DP-1 hdr toggle}}`{=mediawiki}.
 
+### Umbriel
+
+Add `{{ic|hdr{{=}}`{=mediawiki}\"auto\"}} or `{{ic|hdr{{=}}`{=mediawiki}\"on\"}} to the desired output
+configuration.[1](https://docs.noctalia.dev/umbriel/outputs/?section=hdr#hdr)
+
 ### Wayfire
 
 Add `{{ic|<output>.hdr True}}`{=mediawiki} to your config in your Wayfire config file
@@ -178,12 +183,12 @@ To use HDR without gamescope run a build of Wine which includes the Wayland driv
 - [proton-ge-custom](https://github.com/GloriousEggroll/proton-ge-custom): install
   `{{aur|proton-ge-custom-bin}}`{=mediawiki} and set `{{ic|PROTON_ENABLE_WAYLAND{{=}}`{=mediawiki}1}} and
   `{{ic|PROTON_ENABLE_HDR{{=}}`{=mediawiki}1}}
-  [1](https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton10-1).
+  [2](https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton10-1).
 
 ```{=mediawiki}
 {{Note|{{ic|PROTON_ENABLE_HDR}} sets {{ic|DXVK_HDR{{=}}1}}
 ```
-in proton-ge-custom [2](https://github.com/GloriousEggroll/proton-ge-custom/blob/master/proton#L2088).}}
+in proton-ge-custom [3](https://github.com/GloriousEggroll/proton-ge-custom/blob/master/proton#L2088).}}
 
 - [wine-tkg](https://github.com/Frogging-Family/wine-tkg-git): install wine-tkg, set
   `{{ic|DXVK_HDR{{=}}`{=mediawiki}1}}, and unset `{{ic|DISPLAY}}`{=mediawiki}.
@@ -192,7 +197,7 @@ in proton-ge-custom [2](https://github.com/GloriousEggroll/proton-ge-custom/blob
   `{{aur|proton-cachyos-native}}`{=mediawiki}, `{{aur|wine-cachyos-opt}}`{=mediawiki}, or
   `{{aur|wine-cachyos}}`{=mediawiki} and set `{{ic|PROTON_ENABLE_WAYLAND{{=}}`{=mediawiki}1}} and
   `{{ic|DXVK_HDR{{=}}`{=mediawiki}1}}
-  [3](https://www.reddit.com/r/linux_gaming/comments/1km81f4/proton_cachy_10_released_native_wayland_gaming/).
+  [4](https://www.reddit.com/r/linux_gaming/comments/1km81f4/proton_cachy_10_released_native_wayland_gaming/).
 
 ```{=mediawiki}
 {{Tip|You can also easily install the aforementioned wine builds to Lutris, Bottles, or Steam using {{aur|protonup-qt}} or {{aur|protonplus}}.}}
@@ -243,7 +248,7 @@ For example for Quake II RTX:
 ### mpv
 
 For best image quality mpv maintainers recommend using the `{{ic|gpu-next}}`{=mediawiki}
-[4](https://github.com/mpv-player/mpv/discussions/16105#discussioncomment-12629196) video output driver, which is the
+[5](https://github.com/mpv-player/mpv/discussions/16105#discussioncomment-12629196) video output driver, which is the
 default. `{{ic|gpu-next}}`{=mediawiki} supports HDR with `{{ic|--gpu-context{{=}}`{=mediawiki}waylandvk}}, which is
 selected by default on Wayland.
 
@@ -270,15 +275,15 @@ support](https://github.com/mpv-player/mpv/discussions/16105#discussioncomment-1
 introduces working experimental HDR in 138.0 under the hidden preference `{{ic|gfx.color_management.hdr}}`{=mediawiki}.
 You can enable it at `{{ic|about:config}}`{=mediawiki}.
 
-Stable HDR is still in progress [5](https://bugzilla.mozilla.org/show_bug.cgi?id=hdr)
-[6](https://bugzilla.mozilla.org/show_bug.cgi?id=1642854).
+Stable HDR is still in progress [6](https://bugzilla.mozilla.org/show_bug.cgi?id=hdr)
+[7](https://bugzilla.mozilla.org/show_bug.cgi?id=1642854).
 
 ### Chromium
 
 ```{=mediawiki}
 {{pkg|chromium}}
 ```
-has work-in-progress HDR support [7](https://chromium-review.googlesource.com/c/chromium/src/+/6771393). Support has
+has work-in-progress HDR support [8](https://chromium-review.googlesource.com/c/chromium/src/+/6771393). Support has
 been merged as of version 141.0.7370.0.
 
 ## Troubleshooting
@@ -293,7 +298,7 @@ video players that support HDR such as [#mpv](#mpv "#mpv"){.wikilink}.
 
 Pipewire attempts to stream what it sees as BGRA, which WebRTC cannot interpret, due to its current lack of capacity to
 interpret it. As such, a \"ParamId:EnumFormat: 0:0 Invalid argument\" exception is thrown and the WebRTC socket crashes
-for that application [8](https://github.com/hyprwm/xdg-desktop-portal-hyprland/issues/52).
+for that application [9](https://github.com/hyprwm/xdg-desktop-portal-hyprland/issues/52).
 
 ### HDR option missing in games when using multiple AMD GPUs {#hdr_option_missing_in_games_when_using_multiple_amd_gpus}
 

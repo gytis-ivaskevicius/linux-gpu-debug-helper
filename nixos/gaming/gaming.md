@@ -153,10 +153,9 @@ boot.kernel.sysctl = {
 
 ## See also {#see_also}
 
-- [Games in Nixpkgs](https://github.com/NixOS/nixpkgs/tree/master/pkgs/games)
-- [Gaming on Nix (by fufexan)](https://github.com/fufexan/nix-gaming)
 - [Search in nixpkgs by \"game\"
   keyword](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=game)
+- [Gaming on Nix (by fufexan)](https://github.com/fufexan/nix-gaming)
 - [Linux Gaming Reddit wiki](https://www.reddit.com/r/linux_gaming/wiki/freegames/)
 - [List of open-source video games
   (en.wikipedia)](wikipedia:List_of_open-source_video_games "List of open-source video games (en.wikipedia)"){.wikilink}

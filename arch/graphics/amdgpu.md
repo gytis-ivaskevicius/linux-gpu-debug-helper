@@ -549,7 +549,7 @@ kernel driver overhead.
 ```{=mediawiki}
 {{Note|This feature is currently experimental and requires RDNA 3+ hardware (7000 series and above).}}
 ```
-To enable user queues, set the following environment variable:
+To enable user queues, set the following [environment variable](environment_variable "environment variable"){.wikilink}:
 
 `export AMD_USERQ=1`
 
@@ -597,15 +597,6 @@ Section "Screen"
 EndSection
 }}
 ```
-### Screen artifacts in Chromium {#screen_artifacts_in_chromium}
-
-```{=mediawiki}
-{{Remove|This issue might have also been fixed with the 6.12.9 kernel update.}}
-```
-If you see artifacts in [Chromium](Chromium "Chromium"){.wikilink}, forcing the Vulkan-based backend might help. Go to
-`{{ic|chrome://flags}}`{=mediawiki} and *enable* `{{ic|#ignore-gpu-blocklist}}`{=mediawiki} and
-`{{ic|#enable-vulkan}}`{=mediawiki}.
-
 ### R9 390 series poor performance and/or instability {#r9_390_series_poor_performance_andor_instability}
 
 If you experience issues [4](https://gitlab.freedesktop.org/mesa/mesa/-/issues/1222) with a AMD R9 390 series graphics
@@ -743,52 +734,50 @@ You will see something like:
 As a workaround, a [userspace service](https://git.dolansoft.org/lorenz/memreserver) can ensure to allocate enough RAM
 for the VRAM to be buffered by swapping out enough RAM before the system is suspended.
 
-### Wrong GPU clocks causing multiple issues {#wrong_gpu_clocks_causing_multiple_issues}
+### System instabilities with GCVM_L2_PROTECTION_FAULT_STATUS error {#system_instabilities_with_gcvm_l2_protection_fault_status_error}
+
+There is currently an [open issue](https://gitlab.freedesktop.org/drm/amd/-/issues/3067) in the
+`{{ic|amdgpu}}`{=mediawiki} module, which may be possibly hosting a set of slightly different bugs, in which the module
+crashes with [dmesg](dmesg "dmesg"){.wikilink} logs similar to the ones below:
 
 ```{=mediawiki}
-{{Accuracy|
-* Users provide unreliable reports and operate under wrong assumptions. See [https://gitlab.freedesktop.org/drm/amd/-/issues/3131#note_3007563 explanation].
-* If you carefully read through the related issues, the problem appear to be caused by some internal setup of GPU power profiles. Which means the shader clock frequency is not the actual issue here, lowering it is more of a workaround, and it decreases performance.
-* Patches addressing the problem were already merged a few major kernel releases back.
-* If you are still getting crashes with similar dmesg logs, consider disabling GFXOFF (see [https://gitlab.freedesktop.org/drm/amd/-/issues/3067#note_2959002])
+{{bc|1=
+amdgpu: [gfxhub] page fault (src_id:0 ring:40 vmid:6 pasid:32830)
+amdgpu:  in process GameThread pid 100056 thread vkd3d_queue pid 100468)
+amdgpu:   in page starting at address 0x0000000218a36000 from client 10
+amdgpu: GCVM_L2_PROTECTION_FAULT_STATUS:0x00641051
+amdgpu:          Faulty UTCL2 client ID: TCP (0x8)
+amdgpu:          MORE_FAULTS: 0x1
+amdgpu:          WALKER_ERROR: 0x0
+amdgpu:          PERMISSION_FAULTS: 0x5
+amdgpu:          MAPPING_ERROR: 0x0
+amdgpu:          RW: 0x1
 }}
 ```
-```{=mediawiki}
-{{Remove|The issue in the last thread linked above is still open, with high activity, and with likely a large overlap of different bugs with dmesg logs similar to the one below.
+The crashes are reported particularly during gaming, resuming after sleep, and rebooting, and have been seen both on
+RDNA 3 GPUs (7xxx series) and on 6xxx series GPUs.
 
-That said, as per the arguments above, it seems the actual contents of this section have now become superfluous.
-
-Ideally, another subsection addressing the ongoing problems should be created---with a different title---by people with expertise on the topic.
-}}
-```
-There is a bug in the amdgpu module, due to which the video core frequencies can be higher than those declared by the
-manufacturer, which can cause system instability during the game, when exiting sleep, when rebooting.
-
-The problem has been noticed on RDNA 3 GPUs (7XXX Models)
+While the problem has been frequently attributed to the GPU operating under wrong clock values
 [19](https://www.reddit.com/r/linux_gaming/comments/1dyhizb/fyi_for_amd_card_owners_the_linux_kernel_is/)
 [20](https://wiki.gentoo.org/wiki/AMDGPU#Frequent_and_Sporadic_Crashes)
-[21](https://gitlab.freedesktop.org/drm/amd/-/issues/3131).
+[21](https://gitlab.freedesktop.org/drm/amd/-/issues/3131), this is actually [expected
+behaviour](https://www.reddit.com/r/linux_gaming/s/CsvVzvbemw) according to AMD (see a more thorough
+[explanation](https://gitlab.freedesktop.org/drm/amd/-/work_items/3131#note_3007563)). Thus, decreasing the GPU\'s
+maximum frequency is more of a workaround than a solution, and decreases performance.
 
-In dmesg you can see logs like theese:
+Some users have reported success [disabling GFXOFF](https://gitlab.freedesktop.org/drm/amd/-/issues/3067#note_2959002),
+while others have not.
 
-`amdgpu: [gfxhub] page fault (src_id:0 ring:40 vmid:6 pasid:32830)`\
-`amdgpu:  in process GameThread pid 100056 thread vkd3d_queue pid 100468)`\
-`amdgpu:   in page starting at address 0x0000000218a36000 from client 10`\
-`amdgpu: GCVM_L2_PROTECTION_FAULT_STATUS:0x00641051`\
-`amdgpu:          Faulty UTCL2 client ID: TCP (0x8)`\
-`amdgpu:          MORE_FAULTS: 0x1`\
-`amdgpu:          WALKER_ERROR: 0x0`\
-`amdgpu:          PERMISSION_FAULTS: 0x5`\
-`amdgpu:          MAPPING_ERROR: 0x0`\
-`amdgpu:          RW: 0x1`
-
-If you have similar problems, check the maximum frequency of the video core in the system with what is stated by the
-manufacturer. To decrease maximum frequency, refer to [#Overclocking](#Overclocking "#Overclocking"){.wikilink}.
-
+```{=mediawiki}
+{{Note|In case you want to reduce the clock frequency, as an attempt at a workaround for this issue, use the instructions in [[#Overclocking]].}}
+```
 ### AMD dedicated GPU HDMI freezing issue on Wayland {#amd_dedicated_gpu_hdmi_freezing_issue_on_wayland}
 
 ```{=mediawiki}
 {{Style|Unstructured rambling with no clear explanation of what is done nor why. No bug report or forum thread linked. If this is a model-specific issue, it should be documented in a dedicated laptop page like [[ASUS ROG Zephyrus G14 (2022) GA402]].}}
+```
+```{=mediawiki}
+{{Remove|1=Besides the lack of references or explanation of the specific bug, in the case that this section is referring to the {{ic|flip_done time out}} kernel driver errors [https://gitlab.freedesktop.org/drm/amd/-/work_items/4141] [https://bbs.archlinux.org/viewtopic.php?id=307444] [https://forum.manjaro.org/t/system-freeze-amdgpu-flip-done-timed-out-after-switch-to-kernel-6-12/176608/22], it seems these have been possibly fixed [https://gitlab.freedesktop.org/leoli/linux-asdn/-/commit/825bb9f98dfe304cb0aa9f32c9b1e60fbee4cc20] and merged since kernel 7.3 [https://github.com/gregkh/linux/commit/c87e6635d2db02c88ae8d09529362da672d34770]. When the commit reach the LTS kernel, this section may be more safely removed.}}
 ```
 As an example, the ASUS G14 2022 laptop which as has AMD CPU and dedicated AMD GPU. The most successful approach
 requires to use armor crate on Windows to enforce dGPU Ultimate power options. It\'s switching GPU order and laptop
@@ -816,11 +805,10 @@ Power-saving applications such as `{{Pkg|power-profiles-daemon}}`{=mediawiki} an
 started to [enable](https://www.phoronix.com/news/Power-Profiles-Daemon-0.20) a feature known as Panel Power Savings
 (PPS).
 
-PPS is a featured supported on Laptops in which the laptop\'s GPU is instructed to have a lower color accuracy in the
-name of saving power. This, however, leads to washed out colors whenever selecting more aggressive power-saving modes on
-the aforementioned power-profiles-daemon and tuned. Therefore, there is interest in disabling this feature entirely.
-
-It can be done by setting the following [kernel parameter](kernel_parameter "kernel parameter"){.wikilink} to zero:
+PPS is a feature supported on laptops whose GPUs are instructed to have a lower color accuracy in the name of saving
+power. This, however, leads to washed out colors whenever selecting more aggressive power-saving modes on the
+aforementioned power-profiles-daemon and tuned. Therefore, there is interest in disabling this feature entirely, which
+can be done by setting the following [kernel parameter](kernel_parameter "kernel parameter"){.wikilink} to zero:
 
 `amdgpu.abmlevel=0`
 

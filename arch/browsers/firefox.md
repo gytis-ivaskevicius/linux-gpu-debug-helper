@@ -107,8 +107,11 @@ remainder of NoScript\'s preferences via Firefox Sync.
 ```
 ### Settings storage {#settings_storage}
 
-Firefox stores the configuration for a profile via a `{{ic|prefs.js}}`{=mediawiki} in the profile folder, usually
-`{{ic|~/.mozilla/firefox/''xxxxxxxx''.default/}}`{=mediawiki}.
+Firefox stores profile configuration in a `{{ic|prefs.js}}`{=mediawiki} file within the profile folder. For new
+installations since Firefox 147, this folder defaults to
+`{{ic|~/.config/mozilla/firefox/''xxxxxxxx''.default/}}`{=mediawiki} (or
+`{{ic|$XDG_CONFIG_HOME/mozilla/firefox/}}`{=mediawiki}), while existing installations retain the legacy path
+`{{ic|~/.mozilla/firefox/''xxxxxxxx''.default/}}`{=mediawiki} unless manually migrated.
 
 Firefox also allows configuration for a profile via a `{{ic|user.js}}`{=mediawiki} file:
 [user.js](https://kb.mozillazine.org/User.js_file) kept also in the profile folder. A `{{ic|user.js}}`{=mediawiki}

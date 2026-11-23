@@ -222,7 +222,7 @@ keyword](https://aur.archlinux.org/packages/?SeB=k&K=game).
   ```
 
 - ```{=mediawiki}
-  {{App|[[Wikipedia:Frozen Bubble|Frozen Bubble]]|Arcade game with colorful animated penguin eyecandy.|http://frozen-bubble.org|{{AUR|frozen-bubble}}}}
+  {{App|[[Wikipedia:Frozen Bubble|Frozen Bubble]]|Arcade game with colorful animated penguin eyecandy.|https://web.archive.org/web/20230125113743/http://www.frozen-bubble.org/|{{AUR|frozen-bubble}}}}
   ```
 
 - ```{=mediawiki}

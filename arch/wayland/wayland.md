@@ -69,6 +69,10 @@ See [Window manager#Types](Window_manager#Types "Window manager#Types"){.wikilin
   ```
 
 - ```{=mediawiki}
+  {{App|[[w:Muffin (software)|Muffin]]|See [[Cinnamon#Starting]].|https://github.com/linuxmint/muffin|{{Pkg|muffin}}}}
+  ```
+
+- ```{=mediawiki}
   {{App|[[w:Mutter (software)|Mutter]]|See [[GNOME#Starting]].|https://gitlab.gnome.org/GNOME/mutter|{{Pkg|mutter}}}}
   ```
 
@@ -166,6 +170,10 @@ See [Window manager#Types](Window_manager#Types "Window manager#Types"){.wikilin
 
 - ```{=mediawiki}
   {{App|[[river-classic]]|Dynamic tiling Wayland compositor inspired by dwm and [[bspwm]].|https://codeberg.org/river/river-classic|{{Pkg|river-classic}}}}
+  ```
+
+- ```{=mediawiki}
+  {{App|Umbriel|A dynamic tiling, scrolling and stacking Wayland compositor with eye candy.|https://noctalia.dev/umbriel|{{AUR|umbriel-git}}}}
   ```
 
 ### Other

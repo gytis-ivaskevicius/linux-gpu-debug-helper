@@ -115,7 +115,7 @@ programs.firefox = {
     DontCheckDefaultBrowser       = true;
     HardwareAcceleration          = false;
     OfferToSaveLogins             = false;
-    DefaultDownloadDirectory      = "${home}/Downloads";
+    DefaultDownloadDirectory      = config.xdg.userDirs.download;
 
     # Extensions
     ExtensionSettings = let

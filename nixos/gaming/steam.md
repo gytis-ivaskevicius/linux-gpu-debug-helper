@@ -237,6 +237,25 @@ environment.systemPackages = with pkgs; [
 
 `<translate>`{=html}
 
+#### Proton User Settings {#proton_user_settings}
+
+Additionally, you are able to modify proton\'s `user_settings.py` variables through the package, refer to your proton
+version\'s documentation for available variables. Variables already set in the environment, for example in a game\'s
+launch options, take precedence. `</translate>`{=html}
+
+``` nix
+programs.steam.extraCompatPackages = [
+  (pkgs.proton-ge-bin.overrideAttrs {
+    userSettings = {
+      PROTON_LOG = "1";
+      DXVK_HUD = "devinfo,fps";
+    };
+  })
+];
+```
+
+`<translate>`{=html}
+
 ### Overriding the Steam package {#overriding_the_steam_package}
 
 In some cases, you may need to override the default Steam package to provide missing dependencies or modify its build.

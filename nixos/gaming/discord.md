@@ -176,7 +176,8 @@ entirely by adding `"SKIP_HOST_UPDATE": true` to `~/.config/discord/settings.jso
 
 The Krisp noise suppression option will not work on NixOS because the Discord binary is patched before installation, and
 there is a DRM-style integrity check in the Krisp binary which prevents Krisp from working if the Discord binary is
-modified. See <https://github.com/NixOS/nixpkgs/issues/195512> for details.
+modified. See <https://github.com/NixOS/nixpkgs/issues/195512> and related issues for details. This was fixed in the
+unstable channel of nixpkgs on August 10, 2026 (PR: <https://github.com/NixOS/nixpkgs/pull/544831>).
 
 #### Python script workaround {#python_script_workaround}
 

@@ -40,7 +40,7 @@ the rest.
 To never auto pickup anything, add the following. `{{hc|head=~/.nethackrc|output=OPTIONS=!autopickup}}`{=mediawiki}
 
 To only auto pickup gold but ignore anything else, add the following instead.
-`{{hc|head=~/.nethackrc|output=OPTIONS=pickup_types:$}}`{=mediawiki}
+`{{hc|head=~/.nethackrc|output=OPTIONS=autopickup,pickup_types:$}}`{=mediawiki}
 
 ### Boulder visibility {#boulder_visibility}
 
