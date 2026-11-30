@@ -300,6 +300,19 @@ RiftLinux is the recommended solution for using the Oculus Rift CV1 on Linux. It
 and installation instructions in its [GitHub repository](https://github.com/AIIX/RiftLinux) and [user
 documentation](https://aiix.github.io/RiftLinux/).
 
+### PuppetXR
+
+[PuppetXR](https://github.com/FlexW/puppetxr) is an open source OpenXR runtime that simulates a headset and two
+controllers driven by keyboard and mouse, for developing and testing OpenXR applications without a headset. It shows the
+application\'s view in a mirror window or runs headless, and can record and replay sessions for automated tests. It
+supports Vulkan and OpenGL applications. It comes with a CLI that allows agents to controll easily input and observe
+output.
+
+Install using `{{AUR|puppetxr}}`{=mediawiki}, `{{AUR|puppetxr-bin}}`{=mediawiki} or `{{AUR|puppetxr-git}}`{=mediawiki}.
+To use it for a single application, run the application with
+`{{ic|1=XR_RUNTIME_JSON=/usr/share/openxr/1/puppetxr.json}}`{=mediawiki}. To make it the default runtime for your user,
+symlink that file to `{{ic|~/.config/openxr/1/active_runtime.json}}`{=mediawiki}.
+
 ## Other software {#other_software}
 
 ### vr-video-player {#vr_video_player}

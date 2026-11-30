@@ -18,7 +18,7 @@ notes are kept in [ASUS Linux#Legacy tools](ASUS_Linux#Legacy_tools "ASUS Linux#
 ```
 ## Installation
 
-[Install](Install "Install"){.wikilink} the `{{AUR|cardwire}}`{=mediawiki} package, also available in the
+[Install](Install "Install"){.wikilink} the `{{AUR|cardwire}}`{=mediawiki} package, also available in the unofficial
 [ogc](Unofficial_user_repositories#ogc "ogc"){.wikilink} repository.
 
 To start the daemon and run it at boot time, [enable/start](enable/start "enable/start"){.wikilink}

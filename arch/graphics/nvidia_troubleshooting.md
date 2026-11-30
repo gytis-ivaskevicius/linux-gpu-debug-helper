@@ -94,6 +94,18 @@ After=dev-dri-card0.device
 ```
 If you have additional cards needed for the desktop then list them in Wants and After seperated by spaces.
 
+To not increase your boot time as a side effect of the above, it may be a good idea to load nvidia kernel modules
+unconditionally through [systemd-modules-load.service](https://man.archlinux.org/man/systemd-modules-load.service.8) as
+well:
+
+```{=mediawiki}
+{{hc|/etc/modules-load.d/nvidia.conf|output=
+nvidia
+nvidia-drm
+nvidia-uvm
+nvidia-modeset
+}}
+```
 ### Black screen on systems with integrated GPU {#black_screen_on_systems_with_integrated_gpu}
 
 If you have a system with an integrated GPU (e.g. Intel HD 4000, VIA VX820 Chrome 9 or AMD Cezanne) and have installed

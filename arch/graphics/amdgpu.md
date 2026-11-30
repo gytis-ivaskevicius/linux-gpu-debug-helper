@@ -46,19 +46,16 @@ decoding](#Video_acceleration "accelerated video decoding"){.wikilink}.
 
 It may be worthwhile for some users to use the upstream experimental build of mesa.
 
-Install the `{{AUR|mesa-git}}`{=mediawiki} package, which provides the DRI driver for 3D acceleration.
+Install the `{{AUR|mesa-git}}`{=mediawiki} package, which provides the DRI driver for 3D acceleration for all GPU
+vendors. For 32-bit application support, also install `{{AUR|lib32-mesa-git}}`{=mediawiki}. For the legacy DDX driver
+(which provides 2D acceleration in [Xorg](Xorg "Xorg"){.wikilink}), install the
+`{{AUR|xf86-video-amdgpu-git}}`{=mediawiki} package.
 
-- For 32-bit application support, also install the `{{AUR|lib32-mesa-git}}`{=mediawiki} package from the *mesa-git*
-  repository or the [AUR](AUR "AUR"){.wikilink}.
-- For the legacy DDX driver (which provides 2D acceleration in [Xorg](Xorg "Xorg"){.wikilink}), install the
-  `{{AUR|xf86-video-amdgpu-git}}`{=mediawiki} package.
-- For [Vulkan](Vulkan "Vulkan"){.wikilink} support using the *mesa-git* repository, install the *vulkan-radeon-git*
-  package. Optionally install the *lib32-vulkan-radeon-git* package for 32-bit application support. This should not be
-  required if building `{{AUR|mesa-git}}`{=mediawiki} from the AUR.
+Users who do not wish to go through the process of compiling the AUR packages can use the
+[mesa-git](Unofficial_user_repositories#mesa-git "mesa-git"){.wikilink} unofficial repository which splits the packages
+by GPU vendor; e.g. *vulkan-radeon-git* for [Vulkan](Vulkan "Vulkan"){.wikilink} (and *lib32-vulkan-radeon-git* for
+32-bit application support).
 
-```{=mediawiki}
-{{Tip|Users who do not wish to go through the process of compiling the {{AUR|mesa-git}} package can use the [[Unofficial user repositories#mesa-git|mesa-git]] unofficial repository.}}
-```
 ### Enable Southern Islands (SI) and Sea Islands (CIK) support {#enable_southern_islands_si_and_sea_islands_cik_support}
 
 ```{=mediawiki}
@@ -659,7 +656,7 @@ workaround[10](https://github.com/torvalds/linux/blob/9b2ffa6148b1e4468d08f7e0e7
 ### kfd fails to initialize {#kfd_fails_to_initialize}
 
 kfd can fail to initialize depending on the GPU\'s architecture. gfx803 (GCN 4) requires PCIe atomics support, while
-gfx9xx (Vega) and later devices does not require PCIe atomics. kfd does not support GCN 3 or older devices.
+gfx9xx (Vega) and later architectures do not. kfd does not support GCN 3 or older devices.
 
 If you are not planning to use [ROCm](GPGPU#ROCm "ROCm"){.wikilink}, these errors can be safely ignored.
 
@@ -688,13 +685,13 @@ You can check if your CPU supports PCIe atomics by running this command:
 If your CPU supports PCIe atomics (the result being `{{ic|1}}`{=mediawiki}), change the slot that the GPU is in, it may
 have lanes coming from the chipset and not the CPU.
 
-### MCLK (pp_dpm_mclk) being locked at MAX (875Mhz or 1000Mhz) or MIN (96Mhz) {#mclk_pp_dpm_mclk_being_locked_at_max_875mhz_or_1000mhz_or_min_96mhz}
+### MCLK (pp_dpm_mclk) being locked at maximum (875 MHz or 1000 MHz) or minimum (96 MHz) {#mclk_pp_dpm_mclk_being_locked_at_maximum_875_mhz_or_1000_mhz_or_minimum_96_mhz}
 
 On high resolutions and refresh rates, the MCLK (VRAM / memory clock) values may be locked at the highest clock rate
-(875Mhz or 1000Mhz) [14](https://gitlab.freedesktop.org/drm/amd/-/issues/1403)
+(875 MHz or 1000 MHz) [14](https://gitlab.freedesktop.org/drm/amd/-/issues/1403)
 [15](https://gitlab.freedesktop.org/drm/amd/-/issues/2646), causing higher GPU idle power draw.
 
-In some cases, MCLK values may be locked at the lowest clock rate (96MHz), causing low performance in games
+In some cases, MCLK values may be locked at the lowest clock rate (96 MHz), causing low performance in games
 [16](https://gitlab.freedesktop.org/drm/amd/-/issues/2657) [17](https://gitlab.freedesktop.org/drm/amd/-/issues/2611).
 
 When using [variable refresh rate](variable_refresh_rate "variable refresh rate"){.wikilink} technology (such as
@@ -713,9 +710,9 @@ for a workaround.
 The `{{ic|amdgpu}}`{=mediawiki} kernel module tries to buffer VRAM in RAM when the system enters S3 to prevent memory
 loss through VRAM decay which is not sufficiently refreshed.
 
-If you are using a lot of VRAM and are short on free RAM [this can
-fail](https://gitlab.freedesktop.org/drm/amd/-/issues/2125) despite sufficient SWAP memory would be available, because
-the IO subsystem might have been suspended before.
+If you are using a lot of VRAM and are short on free RAM, [this can
+fail](https://gitlab.freedesktop.org/drm/amd/-/issues/2125) despite sufficient SWAP memory being available, because the
+IO subsystem might have been suspended beforehand.
 
 You will see something like:
 

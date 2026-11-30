@@ -130,12 +130,15 @@ Sometimes, it may be desired to lock certain settings, a feature useful in wides
 In order to create a system-wide configuration, follow the steps outlined in [Customizing Firefox Using
 AutoConfig](https://support.mozilla.org/en-US/kb/customizing-firefox-using-autoconfig):
 
-1\. Create `{{ic|/usr/lib/firefox/defaults/pref/autoconfig.js}}`{=mediawiki}:
+```{=mediawiki}
+{{Note|1=Although this is not officially documented, Firefox can load the AutoConfig from {{ic|/etc/firefox/}}. ([https://bugzilla.mozilla.org/show_bug.cgi?id=1965449 Bugzilla 1965449]) }}
+```
+1\. Create `{{ic|/etc/firefox/defaults/pref/autoconfig.js}}`{=mediawiki}:
 
 `pref("general.config.filename", "firefox.cfg");`\
 `pref("general.config.obscure_value", 0);`
 
-2\. Create `{{ic|/usr/lib/firefox/firefox.cfg}}`{=mediawiki} (this stores the actual configuration):
+2\. Create `{{ic|/etc/firefox/firefox.cfg}}`{=mediawiki} (this stores the actual configuration):
 
 `//`\
 `//...your settings...`\

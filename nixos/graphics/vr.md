@@ -338,7 +338,7 @@ systemd.user.services.wayvr = {
 
 ## See also {#see_also}
 
-- [Linux VR Adventures Wiki](https://lvra.gitlab.io)
+- [Linux VR Adventures Wiki](https://vronlinux.org/)
 
 `</translate>`{=html}
 
