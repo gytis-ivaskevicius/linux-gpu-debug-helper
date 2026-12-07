@@ -165,6 +165,10 @@ unit#Monitoring](Graphics_processing_unit#Monitoring "Graphics processing unit#M
 
 ## Troubleshooting
 
+### SYCL backend does not detect Intel GPU {#sycl_backend_does_not_detect_intel_gpu}
+
+In order for SYCL backend to be aware of Intel GPU `{{Pkg|intel-compute-runtime}}`{=mediawiki} is needed.
+
 ### MCP requests denied by CORS policy {#mcp_requests_denied_by_cors_policy}
 
 To use the WebUI with an MCP endpoint hosted online, enable MCP CORS proxy:

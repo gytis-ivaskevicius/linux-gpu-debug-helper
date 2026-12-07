@@ -49,6 +49,10 @@ See [Window manager#Types](Window_manager#Types "Window manager#Types"){.wikilin
 ### Stacking
 
 - ```{=mediawiki}
+  {{App|Canoe|A stacking Wayland compositor and window manager, written in Rust on top of Smithay.|https://github.com/roblillack/canoe|{{AUR|canoe}}}}
+  ```
+
+- ```{=mediawiki}
   {{App|[[COSMIC]] Compositor|Compositor for the COSMIC desktop environment with optional tiling function.|https://github.com/pop-os/cosmic-comp|{{Pkg|cosmic-comp}}}}
   ```
 
