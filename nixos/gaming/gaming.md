@@ -151,6 +151,48 @@ boot.kernel.sysctl = {
 };
 ```
 
+## Dedicated game server hosting {#dedicated_game_server_hosting}
+
+[LinuxGSM](https://linuxgsm.com/) provides Docker images of dedicated game servers for a large amount of games. They can
+be ran on NixOS as rootless podman containers.
+
+Example for Counter-Strike 1.6 server:
+
+``` nix
+networking.firewall.allowedTCPPorts = [ 27015 ];
+networking.firewall.allowedUDPPorts = [ 27015 ];
+
+users.groups.linuxgsm = { };
+users.users.linuxgsm = {
+  group = "linuxgsm";
+  isSystemUser = true;
+  linger = true;
+  # Podman stores everything in the user's home
+  home = "/home/linuxgsm/";
+  createHome = true;
+  # needs to be enabled before Podman's first run as the user
+  autoSubUidGidRange = true;
+};
+
+virtualisation.oci-containers.containers."cstrike" = {
+  podman.user = "linuxgsm";
+  user = "linuxgsm";
+  extraOptions = [
+    # Map linuxgsm UID to container linuxgsm UID
+    "--userns=keep-id:uid=1000,gid=1000"
+    "--user=0:0"
+  ];
+  image = "ghcr.io/gameservermanagers/gameserver:cs";
+  ports = [
+    "27015:27015/tcp"
+    "27015:27015/udp"
+  ];
+  volumes = [
+    "/home/linuxgsm/cstrike:/data"
+  ];
+};
+```
+
 ## See also {#see_also}
 
 - [Search in nixpkgs by \"game\"

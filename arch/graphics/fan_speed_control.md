@@ -2,7 +2,8 @@
 [ja:ファンスピード制御](ja:ファンスピード制御 "ja:ファンスピード制御"){.wikilink} [zh-hans:Fan speed
 control](zh-hans:Fan_speed_control "zh-hans:Fan speed control"){.wikilink} `{{Related articles start}}`{=mediawiki}
 `{{Related|lm_sensors}}`{=mediawiki} `{{Related|Undervolting CPU}}`{=mediawiki}
-`{{Related|CPU frequency scaling}}`{=mediawiki} `{{Related articles end}}`{=mediawiki}
+`{{Related|CPU frequency scaling}}`{=mediawiki} `{{Related|NBFC-Linux}}`{=mediawiki}
+`{{Related articles end}}`{=mediawiki}
 
 Fan control can bring various benefits to your system, such as quieter operation and power savings by completely
 stopping the fans on low CPU load.
@@ -107,51 +108,31 @@ bug](https://github.com/lm-sensors/lm-sensors/issues/172), you will have to rest
 can be achieved automatically by a [systemd
 hook](Power_management/Suspend_and_hibernate#Hooks_in_/usr/lib/systemd/system-sleep "systemd hook"){.wikilink}.
 
-## NBFC
+## NBFC-Linux {#nbfc_linux}
 
 ```{=mediawiki}
-{{Note|NBFC has been unmaintained since Mar 29, 2020. New user configs can still be created manually, however predefined configurations have not been added since that time. There are forks that exist to add new configs, such as [https://github.com/UraniumDonut/nbfc-revive nbfc-revive].}}
+{{Note|The original NBFC (NoteBook Fan Control) is written in C# and runs on Linux via the [[Mono]] runtime. The AUR packages {{AUR|nbfc}} and {{AUR|nbfc-git}} contain this original implementation, which has been unmaintained since Mar 29, 2020.}}
 ```
-NBFC (NoteBook Fan Control) is a cross-platform fan control solution for notebooks, written in C# and works under
-[Mono](Mono "Mono"){.wikilink} runtime. It comes with a powerful configuration system, which allows to adjust it to many
-different notebook models, including some of the latest ones.
+[NBFC-Linux](https://github.com/nbfc-linux/nbfc-linux) is a fan control utility for notebooks, written in C. It is a
+port of the Windows software [NoteBook FanControl](https://github.com/hirschmann/nbfc) (NBFC) and does not depend on the
+[Mono](Mono "Mono"){.wikilink} runtime. NBFC-Linux controls the fan speed by writing to the registers of the [embedded
+controller](wikipedia:Embedded_Controller "embedded controller"){.wikilink} (EC) or by calling
+[ACPI](wikipedia:ACPI "ACPI"){.wikilink} methods provided by the notebook firmware. It can be installed as
+`{{AUR|nbfc-linux}}`{=mediawiki}; the graphical interfaces NBFC-Qt and NBFC-Gtk are available as
+`{{AUR|nbfc-qt}}`{=mediawiki} and `{{AUR|nbfc-gtk}}`{=mediawiki}.
 
-There is another lightweight implementation of NBFC, written in C, named
-[NBFC-Linux](https://github.com/nbfc-linux/nbfc-linux). It does not depend on the Mono framework. It can be installed as
-`{{AUR|nbfc-linux}}`{=mediawiki}.
+Before NBFC-Linux can control the fans, it needs a configuration file for the notebook model. Download the configuration
+files from the project repository:
 
-### Installation
+`# nbfc update`
 
-NBFC can be installed as `{{AUR|nbfc}}`{=mediawiki}. Also [start/enable](start/enable "start/enable"){.wikilink}
-`{{ic|nbfc.service}}`{=mediawiki}.
+Select a matching configuration automatically and start the service:
 
-### Configuration {#configuration_1}
+`# nbfc config -s auto`\
+`# nbfc start`
 
-NBFC comes with pre-made profiles. You can find them in `{{ic|/opt/nbfc/Configs/}}`{=mediawiki} directory. When applying
-them, use the exact profile name without a file extension (e.g. `{{ic|some profile.xml}}`{=mediawiki} becomes
-`{{ic|"some profile"}}`{=mediawiki}).
-
-Check if there is anything NBFC can recommend:
-
-`$ nbfc config -r`
-
-If there is at least one model, try to apply this profile and see how fan speeds are being handled. For example:
-
-`$ nbfc config -a "Asus Zenbook UX430UA"`
-
-```{=mediawiki}
-{{Note|If you are getting {{ic|File Descriptor does not support writing}}, delete {{ic|StagWare.Plugins.ECSysLinux.dll}} [https://github.com/hirschmann/nbfc/issues/439] and [[restart]] {{ic|nbfc.service}}:
- # mv /opt/nbfc/Plugins/StagWare.Plugins.ECSysLinux.dll /opt/nbfc/Plugins/StagWare.Plugins.ECSysLinux.dll.old
-If above solution did not help, try appending {{ic|1=ec_sys.write_support=1}} to [[kernel parameters]].
-}}
-```
-If there are no recommended models, go to [NBFC git repository](https://github.com/hirschmann/nbfc/tree/master/Configs)
-or `{{ic|/opt/nbfc/Configs/}}`{=mediawiki} and check if there are any similar models available from the same
-manufacturer. For example, on **Asus Zenbook UX430UQ**, the configuration **Asus Zenbook UX430UA** did not work well
-(fans completelly stopped all the time), but **Asus Zenbook UX410UQ** worked fantastically.
-
-Run `{{ic|nbfc}}`{=mediawiki} to see all options. More information about configuration is available at [upstream
-wiki](https://github.com/hirschmann/nbfc/wiki/).
+See [NBFC-Linux](NBFC-Linux "NBFC-Linux"){.wikilink} for details, including how to find configurations for unsupported
+notebook models.
 
 ## Dell laptops {#dell_laptops}
 
@@ -165,7 +146,7 @@ parameter](kernel_module_parameter "kernel module parameter"){.wikilink} to load
 ```{=mediawiki}
 {{Warning|1=''i8kutils'' BIOS system calls stop the kernel for a moment on some systems (confirmed on Dell 9560), this can lead to side effects like audio dropouts, see https://bugzilla.kernel.org/show_bug.cgi?id=201097}}
 ```
-### Installation {#installation_1}
+### Installation
 
 ```{=mediawiki}
 {{AUR|i8kutils}}
@@ -193,7 +174,7 @@ is the main package to control fan speed. Additionally, you might want to instal
   ```
   --- recommended if your BIOS overrides fan control.
 
-### Configuration {#configuration_2}
+### Configuration {#configuration_1}
 
 The temperature points at which the fan changes speed can be adjusted in the configuration file
 `{{ic|/etc/i8kutils/i8kmon.conf}}`{=mediawiki}. Only three fans speeds are supported (high, low, and off). Look for a
@@ -240,7 +221,7 @@ BIOS fan control can be automatically disabled by [starting/enabling](starting/e
 
 Some fan control daemons include `{{AUR|simpfand-git}}`{=mediawiki} and `{{AUR|thinkfan}}`{=mediawiki} (recommended).
 
-### Installation {#installation_2}
+### Installation {#installation_1}
 
 Install `{{AUR|thinkfan}}`{=mediawiki}. Optionally, but recommended, install `{{Pkg|lm_sensors}}`{=mediawiki}. If
 needed, a GUI is available with `{{AUR|thinkfan-ui}}`{=mediawiki}. Then have a look at the files:

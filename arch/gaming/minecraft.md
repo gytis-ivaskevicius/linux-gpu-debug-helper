@@ -21,78 +21,16 @@ devices. The Bedrock Edition client is not supported on Linux officially, but Be
 
 #### Installation
 
-The Minecraft client can be installed via the `{{AUR|minecraft-launcher}}`{=mediawiki} package. It provides the official
-game launcher, a script to launch it and a *.desktop* file. The package is officially recommended by Mojang on their
-website.
+Minecraft needs to be [installed](install "install"){.wikilink} via launchers. Third-party launchers are available to
+help with managing multiple installations of Minecraft and/or to help with managing of
+[mods](https://minecraft.wiki/Mods) to enhance one\'s gameplay.
 
-#### Firewall configuration for Client/LAN worlds {#firewall_configuration_for_clientlan_worlds}
+##### Official Launcher {#official_launcher}
 
-Most shared Minecraft worlds are hosted using dedicated Minecraft servers. For more information about hosting dedicated
-servers, see the [#Server](#Server "#Server"){.wikilink} section below.
+The package recommended by Mojang on their website is `{{AUR|minecraft-launcher}}`{=mediawiki}. It provides the official
+game launcher, a script to launch it and a *.desktop* file.
 
-A simpler way is to allow others to join your current Minecraft game. When playing, your Minecraft client also allows
-others to join the game in progress. Your client automatically broadcasts the info about your game on port 4445. It will
-also listen for TCP connections on which other players join. This TCP listening port is picked at random every time you
-start Minecraft. This works well if you do not have a firewall. But if your firewall blocks incoming TCP connections,
-then it is very tricky to allow this random port in.
-
-To allow your client to host a local LAN game, your [firewall](firewall "firewall"){.wikilink} needs to allow:
-
-- UDP port `{{ic|4445}}`{=mediawiki} to broadcast your game.
-- A TCP port to allow friends to join your game.
-
-```{=mediawiki}
-{{Tip|After a world has been opened to LAN, a confirmation message will be sent to the game's chat with the TCP port number. For example: {{ic|Local game hosted on port ''port_number''.}}}}
-```
-See also:
-
-- [Setting up a LAN world](https://minecraft.wiki/w/Tutorials/Setting_up_a_LAN_world).
-
-### Bedrock Edition {#bedrock_edition}
-
-There are multiple unofficial distributions that provide Minecraft Bedrock Edition client:
-
-- ```{=mediawiki}
-  {{AUR|mcpelauncher-ui}}
-  ```
-  , which is the UI interface for `{{AUR|mcpelauncher-linux}}`{=mediawiki}
-
-- BedrockOnLinux, available via `{{AUR|bedrock-on-linux-bin}}`{=mediawiki} package
-
-## Server
-
-### Java Edition {#java_edition_1}
-
-See [Minecraft/Java Edition server](Minecraft/Java_Edition_server "Minecraft/Java Edition server"){.wikilink} for more
-information on how to set up a Minecraft Java server.
-
-### Bedrock Edition {#bedrock_edition_1}
-
-#### Installation {#installation_1}
-
-The Bedrock Minecraft server can be installed via the `{{aur|minecraft-bedrock-server}}`{=mediawiki} package. It
-provides a [systemd](systemd "systemd"){.wikilink} unit file. This package creates a separate
-`{{ic|minecraft-bedrock}}`{=mediawiki} account.
-
-To start the server, you may either use systemd or run it directly from the command line. Using systemd, you may
-[start](start "start"){.wikilink} and [enable](enable "enable"){.wikilink} the included
-`{{ic|minecraft-bedrock-server.service}}`{=mediawiki}. Alternatively, run the following as the minecraft-bedrock user
-inside the `{{ic|/opt/minecraft-bedrock-server}}`{=mediawiki} directory:
-
-`$ LD_LIBRARY_PATH=. ./bedrock_server`
-
-#### Configuration
-
-The configuration file `{{ic|server.properties}}`{=mediawiki} contains the server settings and additional documentation.
-Most importantly, `{{ic|server-port}}`{=mediawiki} determines the `{{ic|UDP}}`{=mediawiki} port at which the server will
-listen for incoming connections. The default port is `{{ic|19132}}`{=mediawiki} for IPv4, and `{{ic|19133}}`{=mediawiki}
-for IPv6. UDP ports `{{ic|43351}}`{=mediawiki} for IPv4 and `{{ic|51885}}`{=mediawiki} for IPv6 are required for
-authentication.
-
-## Minecraft mod launchers {#minecraft_mod_launchers}
-
-You can launch Minecraft from different so called *launchers* that often include an array of modpacks to enhance one\'s
-gameplay and add [mods](https://minecraft.wiki/Mods).
+##### Third-Party Launchers {#third_party_launchers}
 
 - ```{=mediawiki}
   {{App|ATLauncher|Minecraft ModPack launcher consisting of multiple different modpacks made by the community.|https://atlauncher.com/|{{AUR|atlauncher}}}}
@@ -166,6 +104,41 @@ gameplay and add [mods](https://minecraft.wiki/Mods).
   {{App|Untitled Minecraft Launcher|A command-line Minecraft launcher for Linux, written in Rust, supporting instance management, Fabric mod loading, and importing .mrpack and PrismLauncher instances.|https://uml.rs|{{AUR|untitled-minecraft-launcher-bin}}}}
   ```
 
+#### Firewall configuration for Client/LAN worlds {#firewall_configuration_for_clientlan_worlds}
+
+Most shared Minecraft worlds are hosted using dedicated Minecraft servers. For more information about hosting dedicated
+servers, see the [#Server](#Server "#Server"){.wikilink} section below.
+
+A simpler way is to allow others to join your current Minecraft game. When playing, your Minecraft client also allows
+others to join the game in progress. Your client automatically broadcasts the info about your game on port 4445. It will
+also listen for TCP connections on which other players join. This TCP listening port is picked at random every time you
+start Minecraft. This works well if you do not have a firewall. But if your firewall blocks incoming TCP connections,
+then it is very tricky to allow this random port in.
+
+To allow your client to host a local LAN game, your [firewall](firewall "firewall"){.wikilink} needs to allow:
+
+- UDP port `{{ic|4445}}`{=mediawiki} to broadcast your game.
+- A TCP port to allow friends to join your game.
+
+```{=mediawiki}
+{{Tip|After a world has been opened to LAN, a confirmation message will be sent to the game's chat with the TCP port number. For example: {{ic|Local game hosted on port ''port_number''.}}}}
+```
+See also:
+
+- [Setting up a LAN world](https://minecraft.wiki/w/Tutorials/Setting_up_a_LAN_world).
+
+### Bedrock Edition {#bedrock_edition}
+
+There are multiple unofficial packages that provide Minecraft Bedrock Edition client:
+
+- ```{=mediawiki}
+  {{App|BedrockOnLinux|Launcher for running the Windows version of Minecraft.|https://github.com/Wyze3306/BedrockOnLinux|{{AUR|bedrock-on-linux-bin}}}}
+  ```
+
+- ```{=mediawiki}
+  {{App|mcpelauncher|Launcher for running the Android version of Minecraft.|https://github.com/minecraft-linux/mcpelauncher-manifest|{{AUR|mcpelauncher-ui}} {{AUR|mcpelauncher-linux}}}}
+  ```
+
 ## Other programs and editors {#other_programs_and_editors}
 
 There are several [programs and editors](https://minecraft.wiki/Programs_and_editors) which can make your Minecraft
@@ -195,6 +168,36 @@ of the world.
   {{App|Minutor|A minimalistic map generator for Minecraft. You are provided with a simple GTK based interface for viewing your world. Several rendering modes are available, as well as custom coloring modes and the ability to slice through z-levels.|http://seancode.com/minutor/|{{AUR|minutor-git}}}}
   ```
 
+## Server
+
+### Java Edition {#java_edition_1}
+
+See [Minecraft/Java Edition server](Minecraft/Java_Edition_server "Minecraft/Java Edition server"){.wikilink} for more
+information on how to set up a Minecraft Java server.
+
+### Bedrock Edition {#bedrock_edition_1}
+
+#### Installation {#installation_1}
+
+The Bedrock Minecraft server can be installed via the `{{aur|minecraft-bedrock-server}}`{=mediawiki} package. It
+provides a [systemd](systemd "systemd"){.wikilink} unit file. This package creates a separate
+`{{ic|minecraft-bedrock}}`{=mediawiki} account.
+
+To start the server, you may either use systemd or run it directly from the command line. Using systemd, you may
+[start](start "start"){.wikilink} and [enable](enable "enable"){.wikilink} the included
+`{{ic|minecraft-bedrock-server.service}}`{=mediawiki}. Alternatively, run the following as the minecraft-bedrock user
+inside the `{{ic|/opt/minecraft-bedrock-server}}`{=mediawiki} directory:
+
+`$ LD_LIBRARY_PATH=. ./bedrock_server`
+
+#### Configuration
+
+The configuration file `{{ic|server.properties}}`{=mediawiki} contains the server settings and additional documentation.
+Most importantly, `{{ic|server-port}}`{=mediawiki} determines the `{{ic|UDP}}`{=mediawiki} port at which the server will
+listen for incoming connections. The default port is `{{ic|19132}}`{=mediawiki} for IPv4, and `{{ic|19133}}`{=mediawiki}
+for IPv6. UDP ports `{{ic|43351}}`{=mediawiki} for IPv4 and `{{ic|51885}}`{=mediawiki} for IPv6 are required for
+authentication.
+
 ## Tips and tricks {#tips_and_tricks}
 
 ### Enable HRTF directional audio support {#enable_hrtf_directional_audio_support}
@@ -202,8 +205,12 @@ of the world.
 Edit the following file and then enable directional audio in the in-game sound settings:
 
 ```{=mediawiki}
-{{hc|1=~/.alsoftrc|2=
-hrtf=true
+{{hc|1=.config/alsoft.conf|2=
+[general]
+stereo-mode = headphones
+stereo-encoding = hrtf
+hrtf = on
+hrtf-mode = full
 }}
 ```
 ## Troubleshooting
@@ -256,6 +263,7 @@ use Pulse instead:
 
 ```{=mediawiki}
 {{hc|1=~/.alsoftrc|2=
+[general]
 drivers=pulse
 }}
 ```

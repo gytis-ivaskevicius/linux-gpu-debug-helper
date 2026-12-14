@@ -177,7 +177,7 @@ See [Window manager#Types](Window_manager#Types "Window manager#Types"){.wikilin
   ```
 
 - ```{=mediawiki}
-  {{App|Umbriel|A dynamic tiling, scrolling and stacking Wayland compositor with eye candy.|https://noctalia.dev/umbriel|{{AUR|umbriel-git}}}}
+  {{App|Umbriel|A dynamic tiling, scrolling and stacking Wayland compositor with eye candy.|https://noctalia.dev/umbriel|{{Pkg|umbriel}}}}
   ```
 
 ### Other

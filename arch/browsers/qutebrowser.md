@@ -109,7 +109,7 @@ are explained below. Additional information can be found by supplying the `{{ic|
 
 #### From Firefox {#from_firefox}
 
-Export Firefox bookmarks to an an HTML file (see
+Export Firefox bookmarks to an HTML file (see
 [1](https://support.mozilla.org/en-US/kb/export-firefox-bookmarks-to-backup-or-transfer)). Then, use the script to
 import.
 

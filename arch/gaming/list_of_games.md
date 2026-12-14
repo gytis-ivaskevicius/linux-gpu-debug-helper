@@ -446,10 +446,6 @@ keyword](https://aur.archlinux.org/packages/?SeB=k&K=game).
   ```
 
 - ```{=mediawiki}
-  {{App|NewScid|Chess database and analysis application written in Go and Vue 3 with native Scid v4 ({{ic|.si4}}/{{ic|.sg4}}/{{ic|.sn4}}) and PGN support, UCI engine analysis, online Lichess/Chess.com sync, and a Kitty/Sixel terminal TUI.|https://github.com/chrisfair/newscid|{{AUR|newscid}}}}
-  ```
-
-- ```{=mediawiki}
   {{App|PyChess|An advanced chess client for linux following the GNOME Human Interface Guidelines.|https://pychess.github.io/|{{Pkg|pychess}}}}
   ```
 
@@ -1706,10 +1702,6 @@ SDL3) together with the `{{Pkg|librequake}}`{=mediawiki} maps and resources.
 
 - ```{=mediawiki}
   {{App|KsirK|A ''risk''-styled game in which players try to conquer the world by deciding which area to be invaded next. Part of {{Grp|kde-games}}.|https://apps.kde.org/ksirk/|{{Pkg|ksirk}}}}
-  ```
-
-- ```{=mediawiki}
-  {{App|Pegs of Ur|Turn-based ancient city-states dice and wooden pegboard strategy game for 1–4 human or AI players, built with Godot 4 and Nim.|https://github.com/chrisfair/pegsofur|{{AUR|pegsofur}}}}
   ```
 
 - ```{=mediawiki}

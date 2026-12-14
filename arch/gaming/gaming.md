@@ -652,19 +652,16 @@ After a memory fragmentation event this helps to better keep the application dat
 
 `# sysctl vm.watermark_boost_factor=1`
 
-If you have enough free RAM increase the number of minimum free Kilobytes to avoid stalls on memory allocations:
-[7](https://highscalability.com/blog/2015/4/8/the-black-magic-of-systematically-reducing-linux-os-jitter.html)[8](https://docs.kernel.org/admin-guide/sysctl/vm.html).
-Do not set this below 1024 KB or above 5% of your systems memory. Reserving 1GB:
-
-`# sysctl vm.min_free_kbytes=1048576`
-
-If you have enough free RAM increase the watermark scale factor to further reduce the likelihood of allocation stalls
-(explanations
-[9](https://blogs.oracle.com/linux/post/anticipating-your-memory-needs)[10](https://blogs.oracle.com/linux/post/anticipating-your-memory-needs-2)).
+If you have enough free RAM increase the watermark scale factor so kswapd starts reclaiming earlier and further ahead of
+allocations, reducing the likelihood of allocation stalls (explanations
+[7](https://blogs.oracle.com/linux/post/anticipating-your-memory-needs)[8](https://blogs.oracle.com/linux/post/anticipating-your-memory-needs-2)).
 Setting watermark distances to 5% of RAM:
 
 `# sysctl vm.watermark_scale_factor=500`
 
+```{=mediawiki}
+{{Warning|Since Linux 7.0[https://git.kernel.org/linus/dc9fe9b7056a44ad65715def880e7d91d32c047f][https://git.kernel.org/linus/e7a5f249e6db3b41a4618763e0f840639f3578f4], single memory node systems (most desktops) can have kswapd get stuck in a degraded locked out state if it fails to reclaim (e.g. when swap is full). This can result in failures such as stalls at idle, extremely slow file reads, and failed driver allocations. You can check if kswapd is in this locked out state when {{ic|grep node_unreclaimable /proc/zoneinfo}} is 1. Recovery by {{ic|/proc/sys/vm/drop_caches}} does not work, since it doesn't run a reclaim pass to unblock kswapd. You can reboot, or try something like {{ic|1=echo "3G swappiness=0" > /sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/memory.reclaim}} a few times until it reads 0 again.}}
+```
 Avoid swapping (locking pages that introduces latency and uses disk IO) unless the system has no more free memory:
 
 `# sysctl vm.swappiness=10`
@@ -674,18 +671,14 @@ reduce swapping related stutter. If you do not have a swap partition, you can [u
 zram](zram#Usage_as_swap "use swap on zram"){.wikilink} instead of zswap.
 
 Enable Multi-Gen Least Recently Used (MGLRU) but reduce the likelihood of lock contention at a minor performance cost
-[11](https://docs.kernel.org/admin-guide/mm/multigen_lru.html):
+[9](https://docs.kernel.org/admin-guide/mm/multigen_lru.html):
 
 `# echo 5 > /sys/kernel/mm/lru_gen/enabled`
-
-Disable zone reclaim (locking and moving memory pages that introduces latency spikes):
-
-`# sysctl vm.zone_reclaim_mode=0`
 
 Disable Transparent Hugepages (THP) at a performance cost. Even if defragmentation is disabled, THPs introduce latency
 spikes due to TLB (translation lookaside buffer) shootdowns and allocation stalls (remedied a bit by proactive
 compaction but enabling it also causes jitter)
-[12](https://docs.kernel.org/admin-guide/mm/transhuge.html)[13](https://rigtorp.se/virtual-memory/)[14](https://alexandrnikitin.github.io/blog/transparent-hugepages-measuring-the-performance-impact/).
+[10](https://docs.kernel.org/admin-guide/mm/transhuge.html)[11](https://rigtorp.se/virtual-memory/)[12](https://alexandrnikitin.github.io/blog/transparent-hugepages-measuring-the-performance-impact/).
 
 ```{=mediawiki}
 {{bc|
@@ -695,10 +688,10 @@ compaction but enabling it also causes jitter)
 }}
 ```
 Note that if your game uses TCMalloc (e.g., Dota 2 and CS:GO) or mimalloc then disabling THP entirely comes with a large
-performance cost [15](https://github.com/google/tcmalloc/blob/master/docs/tuning.md#system-level-optimizations).
+performance cost [13](https://github.com/google/tcmalloc/blob/master/docs/tuning.md#system-level-optimizations).
 
 Reduce the maximum page lock acquisition latency while retaining adequate throughput
-[16](https://www.phoronix.com/review/linux-59-unfairness)[17](https://openbenchmarking.org/result/2009154-FI-LINUX58CO57&sro)[18](https://www.phoronix.com/review/linux-59-fairness):
+[14](https://www.phoronix.com/review/linux-59-unfairness)[15](https://openbenchmarking.org/result/2009154-FI-LINUX58CO57&sro)[16](https://www.phoronix.com/review/linux-59-fairness):
 
 `# sysctl vm.page_lock_unfairness=1`
 
@@ -706,17 +699,16 @@ Tweak the scheduler settings. The following scheduler settings are in conflict w
 so for each setting choose only one provider. By default the linux kernel scheduler is optimized for throughput and not
 latency. The following hand-made settings change that and are tested with different games to be a noticeable
 improvement. They might not be optimal for your use case; consider modifying them as necessary
-[19](https://access.redhat.com/solutions/177953)[20](https://doc.opensuse.org/documentation/leap/tuning/html/book-tuning/cha-tuning-taskscheduler.html):
+[17](https://access.redhat.com/solutions/177953)[18](https://doc.opensuse.org/documentation/leap/tuning/html/book-tuning/cha-tuning-taskscheduler.html):
 
 ```{=mediawiki}
 {{bc|
-# echo 0 > /proc/sys/kernel/sched_child_runs_first
-# echo 1 > /proc/sys/kernel/sched_autogroup_enabled
 # echo 3000 > /proc/sys/kernel/sched_cfs_bandwidth_slice_us
-# echo 3000000 > /sys/kernel/debug/sched/base_slice_ns
-# echo 500000 > /sys/kernel/debug/sched/migration_cost_ns
 # echo 8 > /sys/kernel/debug/sched/nr_migrate
 }}
+```
+```{=mediawiki}
+{{Tip|Since Linux 6.12 a single program can be given a shorter time slice than the rest of the system, which lets its threads preempt longer-slice tasks such as background compiles, without changing the system-wide default. For example, as a Steam launch option: {{ic|chrt -o -T 500000 %command%}} (0.5 ms; child threads inherit it). See {{man|1|chrt}}.}}
 ```
 Further, it is recommended to test different schedulers as described in [Improving performance#CPU
 scheduler](Improving_performance#CPU_scheduler "Improving performance#CPU scheduler"){.wikilink}. For example, the
@@ -738,10 +730,8 @@ configuration file:
 {{hc|/etc/sysctl.d/99-vm-tuning.conf|2=
 vm.compaction_proactiveness = 0
 vm.watermark_boost_factor = 1
-vm.min_free_kbytes = 1048576
 vm.watermark_scale_factor = 500
 vm.swappiness = 10
-vm.zone_reclaim_mode = 0
 vm.page_lock_unfairness = 1
 }}
 ```
@@ -755,11 +745,7 @@ w /sys/kernel/mm/lru_gen/enabled - - - - 5
 w /sys/kernel/mm/transparent_hugepage/enabled - - - - never
 w /sys/kernel/mm/transparent_hugepage/shmem_enabled - - - - never
 w /sys/kernel/mm/transparent_hugepage/defrag - - - - never
-w /proc/sys/kernel/sched_child_runs_first - - - - 0
-w /proc/sys/kernel/sched_autogroup_enabled - - - - 1
 w /proc/sys/kernel/sched_cfs_bandwidth_slice_us - - - - 3000
-w /sys/kernel/debug/sched/base_slice_ns  - - - - 3000000
-w /sys/kernel/debug/sched/migration_cost_ns - - - - 500000
 w /sys/kernel/debug/sched/nr_migrate - - - - 8
 }}
 ```
@@ -794,8 +780,8 @@ buffer bloat.
 ### Improve PCI Latencies {#improve_pci_latencies}
 
 Change the PCI Latencies similar to CachyOS
-[21](https://github.com/CachyOS/CachyOS-Settings/blob/master/usr/bin/pci-latency). Reduce the maximum cycles a PCI
-Client can occupy the bus, except for sound cards [22](https://maximum-tech.net/what-is-pci-latency-timer/). Note that
+[19](https://github.com/CachyOS/CachyOS-Settings/blob/master/usr/bin/pci-latency). Reduce the maximum cycles a PCI
+Client can occupy the bus, except for sound cards [20](https://maximum-tech.net/what-is-pci-latency-timer/). Note that
 these settings are in conflict with [Professional audio#Optimizing system
 configuration](Professional_audio#Optimizing_system_configuration "Professional audio#Optimizing system configuration"){.wikilink}.
 
@@ -834,7 +820,7 @@ Advantages of disabling SMT:
 
 If you disable SMT, do so in the BIOS/UEFI to improve single-core performance. (Example of SMT sharing CPU internal
 resources:
-[23](https://www.amd.com/content/dam/amd/en/documents/epyc-business-docs/white-papers/amd-epyc-smt-technology-brief.pdf))
+[21](https://www.amd.com/content/dam/amd/en/documents/epyc-business-docs/white-papers/amd-epyc-smt-technology-brief.pdf))
 
 ### Load shared objects immediately for better first time latency {#load_shared_objects_immediately_for_better_first_time_latency}
 
@@ -847,7 +833,7 @@ delay the first time a function is called. Do not set this for *startplasma-x11*
 libraries that do not actually exist on the system anymore and are never called by the program. If this is the case, the
 program fails on startup trying to link a nonexistent shared object, making this issue easily identifiable. Most games
 should start fine with this setting enabled. Since packages inside the official repository are built with RELRO
-[24](https://www.redhat.com/en/blog/hardening-elf-binaries-using-relocation-read-only-relro) by default, only packages
+[22](https://www.redhat.com/en/blog/hardening-elf-binaries-using-relocation-read-only-relro) by default, only packages
 from other sources should be affected in terms of first time latency, bugs in linking might still be triggered.
 
 ### Utilities
@@ -982,7 +968,7 @@ Alternatively `{{Pkg|solaar}}`{=mediawiki} for logitech devices.
 ### LEDs
 
 You can change and manipulate various RGBs with `{{Pkg|openrgb}}`{=mediawiki}, for a list of currently supported devices
-see [25](https://openrgb.org/devices_0.9.html)
+see [23](https://openrgb.org/devices_0.9.html)
 
 ## See also {#see_also}
 

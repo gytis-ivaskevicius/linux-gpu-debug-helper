@@ -724,6 +724,14 @@ and restart Steam.
 
 See also the [steam-for-linux issue 4769](https://github.com/ValveSoftware/steam-for-linux/issues/4769).
 
+### Black bars or wrong aspect ratio while streaming {#black_bars_or_wrong_aspect_ratio_while_streaming}
+
+When the client display has a different aspect ratio than the game, the Remote Play stream can show black bars or look
+stretched. The stable Steam client added a Display Style setting for screens with a different aspect ratio: stretch
+distorts the image and zoom crops it, and neither changes the host game\'s native resolution. The [Kuliz write-up on the
+stretch and zoom option](https://kuliz.com/news/steam-remote-play-black-bars-valve-adds-a-stretch-and-zoom-option)
+covers the trade-offs.
+
 ## Other issues {#other_issues}
 
 ### Steam Library in NTFS partition {#steam_library_in_ntfs_partition}
